@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cooper May · Departures</title>
+<meta name="description" content="Games, trackers and odd little machines built by Cooper May. Every project is a flight on the board.">
+<meta name="theme-color" content="#ffd21f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23ffd21f'/><path d='M16 4c1.3 0 2 1.6 2 3.5V13l9 5.5v2.5l-9-2.8v5l3 2.300V27l-5-1.400L11 27v-1.500l3-2.300v-5L5 21v-2.500L14 13V7.500C14 5.600 14.700 4 16 4z' fill='%23111'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#gates">Skip to the projects</a>
+
+<header class="topsign" id="top">
+  <a class="brand" href="#top" aria-label="Top of page">
+    <span class="picto" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#i-plane"/></svg></span>
+    <span class="brand-code" id="airport">CMY</span>
+    <span class="brand-name" id="brandName">Cooper May</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#departures">Departures</a>
+    <a href="#gates">Gates</a>
+    <a href="#log">Flight log</a>
+    <a href="#info">Information</a>
+  </nav>
+  <div class="topsign-right">
+    <button class="sound" id="sound" type="button" aria-pressed="false" title="Flap sounds">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.500a5 5 0 0 1 0 7M18.500 6a8.500 8.500 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Sound <b id="soundState">off</b></span>
+    </button>
+    <time class="clock" id="clock" aria-label="Local time">--:--</time>
+  </div>
+  <div class="route" aria-hidden="true"><span class="route-plane" id="routePlane"><svg viewBox="0 0 32 32"><use href="#i-plane"/></svg></span></div>
+</header>
+
+<main>
+  <section class="hero" id="departures" aria-labelledby="heroTitle">
+    <div class="wrap">
+      <div class="bigsign">
+        <span class="bigsign-arrow" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 6 8 22h10v20h12V22h10z"/></svg></span>
+        <div>
+          <h1 id="heroTitle">Departures</h1>
+          <p class="bigsign-sub"><span id="heroName">Cooper May</span> <span class="dot" aria-hidden="true"></span> all projects <span class="dot" aria-hidden="true"></span> gates <span id="gateRange">A1–A7</span></p>
+        </div>
+        <p class="bigsign-line" id="heroLine"></p>
+      </div>
+
+      <div class="board" id="board" role="table" aria-label="Project departures board">
+        <div class="board-head" id="boardHead" role="row" aria-hidden="true"></div>
+        <div class="board-rows" id="boardRows" role="rowgroup"></div>
+        <div class="ticker" aria-hidden="true"><div class="ticker-run" id="ticker"></div></div>
+      </div>
+      <ul class="legend" id="legend" aria-label="What each remark means"></ul>
+    </div>
+  </section>
+
+  <section class="gates" id="gates" aria-label="Projects"></section>
+
+  <section class="log" id="log" aria-labelledby="logTitle">
+    <div class="wrap">
+      <div class="sign"><span class="sign-picto" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5zM8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><h2 id="logTitle">Flight log</h2></div>
+      <div class="tiles" id="tiles"></div>
+      <div class="logtable-wrap"><table class="logtable" id="logtable"></table></div>
+    </div>
+  </section>
+
+  <section class="sched" id="scheduled" aria-labelledby="schedTitle">
+    <div class="wrap">
+      <div class="sign"><span class="sign-picto" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><h2 id="schedTitle">Scheduled</h2></div>
+      <p class="sched-line">The hangar is never empty. These gates are held for whatever gets built next.</p>
+      <div class="sched-grid" id="schedGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="info" id="info">
+  <div class="wrap info-grid">
+    <div>
+      <div class="sign sign-dark"><span class="sign-picto" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.500v.500" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/></svg></span><h2>Information</h2></div>
+      <p class="info-about" id="about"></p>
+    </div>
+    <ul class="info-links" id="links"></ul>
+  </div>
+  <div class="wrap colophon">
+    <span id="copy"></span>
+    <span>No frameworks, no build step, no trackers. Built with Claude Code.</span>
+    <a href="#top">Back to the board ↑</a>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+  <img id="lightboxImg" alt="">
+  <p id="lightboxCap"></p>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plane" viewBox="0 0 32 32"><path d="M16 3c1.400 0 2.200 1.700 2.200 3.800v5.900L28 18.600v2.800l-9.800-3v5.400l3.300 2.500V28L16 26.500 10.500 28v-1.700l3.300-2.500v-5.400l-9.800 3v-2.800l9.800-5.900V6.800C13.800 4.700 14.600 3 16 3z"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<noscript><p style="padding:2rem;font:18px sans-serif">This page builds itself from a list of projects with JavaScript. Please turn it on to see the board.</p></noscript>
+<script src="projects.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
