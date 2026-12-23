@@ -65,13 +65,13 @@ ul { padding: 0; list-style: none; }
 .hero { padding: 36px 0 72px; background:
   linear-gradient(var(--paper), var(--paper)) padding-box,
   var(--paper); }
-.bigsign { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(200px, 300px); align-items: end; gap: 12px 28px; padding: 28px 32px 30px; background: var(--yellow); border: 3px solid var(--ink); border-radius: 18px; }
+.bigsign { position: relative; display: grid; grid-template-columns: auto auto minmax(180px, 1fr); align-items: end; gap: 12px 28px; padding: 28px 32px 30px; background: var(--yellow); border: 3px solid var(--ink); border-radius: 18px; }
 .bigsign-arrow { align-self: center; display: grid; place-items: center; width: clamp(56px, 10vw, 140px); aspect-ratio: 1; border-radius: 14%; background: var(--ink); }
 .bigsign-arrow svg { width: 66%; fill: var(--yellow); }
 .bigsign h1 { font-size: clamp(50px, 10.4vw, 160px); font-weight: 700; line-height: .84; letter-spacing: -.055em; margin-left: -.04em; }
 .bigsign-sub { margin-top: 14px; font-size: clamp(15px, 1.6vw, 21px); font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .bigsign-sub .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
-.bigsign-line { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.35; font-weight: 500; padding-left: 18px; border-left: 3px solid var(--ink); }
+.bigsign-line { justify-self: end; max-width: 300px; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.35; font-weight: 500; padding-left: 18px; border-left: 3px solid var(--ink); }
 /* the two rods */
 .bigsign::before, .bigsign::after { content: ""; position: absolute; top: 100%; width: 10px; height: 31px; background: var(--ink); margin-top: 3px; }
 .bigsign::before { left: 12%; }
@@ -256,7 +256,7 @@ ul { padding: 0; list-style: none; }
   .media { position: static; }
   .tiles { grid-template-columns: repeat(2, 1fr); }
   .bigsign { grid-template-columns: auto 1fr; }
-  .bigsign-line { grid-column: 1 / -1; padding: 14px 0 0; border-left: 0; border-top: 3px solid var(--ink); }
+  .bigsign-line { grid-column: 1 / -1; justify-self: stretch; max-width: none; padding: 14px 0 0; border-left: 0; border-top: 3px solid var(--ink); }
   .topsign nav a:nth-child(n+3) { display: none; }
 }
 @media (max-width: 600px) {
