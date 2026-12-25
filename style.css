@@ -304,7 +304,7 @@ ul { padding: 0; list-style: none; }
 .demo :focus-visible { outline-color: var(--yellow); }
 @media (max-width: 760px) { .demo-body { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 20px; } }
 
-/* phone screenshots under wide ones (Couch Goblins: the TV and the phones) */
+/* phone screenshots under wide ones (Couch Trolls: the TV and the phones) */
 .media-phones.with-wide { padding: 26px 6px 8px; }
 .media-phones.with-wide .phone { max-width: 150px; }
 .media-phones.with-wide .phone img { aspect-ratio: 390 / 844; }

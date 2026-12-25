@@ -38,11 +38,12 @@ const PROJECTS = [
     points: [
       'Power meter with GOOD, PERFECT and a one-frame FRAME PERFECT zone, so there is something to get good at',
       'Combo bounces, a slow-motion Crash Cam replay, and a Mega Tower the whole server brings down together',
-      'Collector layer: crate tiers, rarities, a Crash Lab that earns while you are away, promo codes',
+      'Collector layer: crate tiers, rarities, critters that follow you around like pets, a Crash Lab that earns while you are away',
+      'Leaderboards on the launch deck: Top Flyers, Top Smashers and This Server',
       'The server decides every payout; launch maths, towns and pacing are covered by Jest-Lua specs',
     ],
     stack: ['Luau', 'Rojo', 'Wally', 'Roblox Studio MCP', 'Jest-Lua', 'Selene', 'StyLua'],
-    facts: [['Public since', '21 Dec 2026'], ['Server size', '6 players'], ['Commits', '80']],
+    facts: [['Public since', '21 Dec 2026'], ['Server size', '6 players'], ['Commits', '86']],
     links: [], // add { label: 'Play on Roblox', href: '...' } here
     media: {
       kind: 'wide',
@@ -54,7 +55,7 @@ const PROJECTS = [
         ['assets/ctc/tower.jpg', 'Store thumbnail of the Mega Tower'],
       ],
     },
-    log: { first: '2026-12-15', last: '2026-12-23', commits: 80 },
+    log: { first: '2026-12-15', last: '2026-12-24', commits: 86 },
   },
   {
     id: 'trapmaster',
@@ -109,7 +110,7 @@ const PROJECTS = [
       'Postgres migrations run on start; backup and restore are one script each',
     ],
     stack: ['FastAPI', 'SQLModel', 'PostgreSQL', 'React', 'TypeScript', 'Vite', 'TanStack Query', 'Docker', 'Tailscale'],
-    facts: [['In use since', 'Oct 2026'], ['Runs on', 'a home server'], ['Commits', '38']],
+    facts: [['In use since', 'Oct 2026'], ['Runs on', 'a home server'], ['Commits', '42']],
     links: [{ label: 'Source', href: 'https://github.com/coopermay/fitness-tracker' }],
     media: {
       kind: 'phones',
@@ -119,7 +120,7 @@ const PROJECTS = [
         ['assets/lift/p-map.jpg', 'Insights screen: front and back body figures shaded by sets in the last seven days, with a table per muscle group'],
       ],
     },
-    log: { first: '2026-09-30', last: '2026-12-23', commits: 38 },
+    log: { first: '2026-09-30', last: '2026-12-24', commits: 42 },
   },
   {
     id: 'vector',
@@ -188,44 +189,47 @@ const PROJECTS = [
         ['assets/netquest/codex.jpg', 'The codex: travel buttons for the three worlds, a list of all sixteen zones, and twelve data shards still hidden'],
       ],
     },
-    log: { first: '2026-12-22', last: '2026-12-23', commits: 2 },
+    log: { first: '2026-12-22', last: '2026-12-23', commits: 3 },
   },
   {
-    id: 'goblins',
-    name: 'Couch Goblins',
+    id: 'trolls',
+    name: 'Couch Trolls',
     flight: 'CM 106',
     gate: 'A6',
     date: '2026-12-23',
     status: 'BOARDING',
-    alt: 'PREVIEW',
+    alt: 'PLAY NOW',
     kind: 'Party game',
     accent: '#5aa820',
     tagline: 'The TV shows the game. Everyone plays on their phone.',
     body:
-      'A party game for two to ten people with no app and no accounts: put the TV page up, scan the code, and the first goblin to join runs the room from their phone. Four games so far, and the whole server is Node with nothing installed.',
+      'A party game for two to ten people with no app and no accounts: put couchtrolls.com on the TV, scan the code, and the first troll to join runs the room from their phone. Six games, a whole game night with stars and awards, and a server that is plain Node with nothing installed. It was called Couch Goblins until the trolls moved in.',
     points: [
-      'Close Enough (clue a hidden spot on a dial), Don\'t Match (dodge the hidden answer), Twenty Bucks (secret bids to build the worst burrito), On the Dot (stop a clock you cannot see)',
-      'The tests play whole games from start to finish',
-      'Players thumb prompts up or down after a round, and liked ones are dealt sooner; no names are stored',
+      'Six games: Close Enough (clue a hidden spot on a dial), Don\'t Match (dodge the hidden answer), Twenty Bucks (secret bids to build the worst burrito), Second Guess (stop a clock you cannot see), Tier Pressure and Can You Though?',
+      'Game night: every game pays stars into one scoreboard, and everyone who played goes home with at least one award',
+      'House packs: write your own cards and boards on a phone and share them by link. Someone far away can watch along with just the room code',
+      'The tests play whole games, throw 900 games of random nonsense at the rules, and drive a real Chrome through all six on a TV and three phones',
       'Load test: 200 full rooms, 2,200 screens, 136 MB of memory',
     ],
     stack: ['Node.js', 'No dependencies', 'Server-sent events', 'Docker', 'Fly.io'],
-    facts: [['Players', '2 to 10'], ['Games', '4'], ['To install', 'nothing']],
-    links: [], // repo is private; add the Source link back when it goes public
+    facts: [['Players', '2 to 10'], ['Games', '6'], ['To install', 'nothing']],
+    links: [{ label: 'Play it', href: 'https://couchtrolls.com/' }], // repo is private, so no Source link
     media: {
       kind: 'wide',
       shots: [
-        ['assets/goblins/lobby.jpg', 'The TV lobby: the Couch Goblins logo, a QR code and room code, and two goblins named Gob and Lin sitting on a couch'],
-        ['assets/goblins/dial.jpg', 'Close Enough on the TV: a hidden dial between Gentle knock and Police knock, while Gob has to act it out'],
-        ['assets/goblins/title.jpg', 'The Close Enough title card: one goblin sees a secret zone between two extremes'],
+        ['assets/trolls/lobby.jpg', 'The TV lobby: the Couch Trolls logo, a QR code with couchtrolls.com and a four-letter room code, and three trolls sitting on a couch'],
+        ['assets/trolls/dial.jpg', 'Close Enough on the TV: a hidden dial between Normal chewing and Leave the table, while Bob has to act it out'],
+        ['assets/trolls/match.jpg', 'Don\'t Match on the TV: a board of sixteen NFL teams, and Ann has to pick one that is not Dan\'s hidden answer'],
+        ['assets/trolls/tier.jpg', 'Tier Pressure on the TV: six food textures to sort into Love It, Fine, Nope or Banish It'],
+        ['assets/trolls/can.jpg', 'Can You Though? on the TV: how many of us can say three free fleas flee three times'],
       ],
       // optional: phone screenshots shown in a row under the wide ones
       phones: [
-        ['assets/goblins/phone-pick.jpg', 'A phone after joining: You are in, Gob, with buttons to pick Close Enough, Don\'t Match, Twenty Bucks or On the Dot'],
-        ['assets/goblins/phone-dial.jpg', 'The clue-giver\'s phone: the dial with the secret zone showing, and a Done performing button'],
+        ['assets/trolls/phone-tier.jpg', 'A phone in Tier Pressure: six food textures, each with Love It, Fine, Nope and Banish buttons'],
+        ['assets/trolls/phone-can.jpg', 'A phone in Can You Though?: guess how many of the other two can do the tongue twister'],
       ],
     },
-    log: { first: '2026-12-23', last: '2026-12-23', commits: 5 },
+    log: { first: '2026-12-23', last: '2026-12-24', commits: 15 },
   },
   {
     id: 'tth',
@@ -257,18 +261,87 @@ const PROJECTS = [
     demo: 'hotcold', // a playable pocket version under the gate (see DEMOS in app.js)
     log: { first: '2025-07-24', last: '2026-09-30', commits: 16 },
   },
+  {
+    id: 'edge',
+    name: 'Edge Case',
+    flight: 'CM 108',
+    gate: 'A8',
+    date: '2026-12-24',
+    status: 'LIVE',
+    alt: 'DAILY',
+    kind: 'Daily trivia game',
+    accent: '#ee5a3a',
+    tagline: 'Everyone says bubble sort. Nobody says sleep sort.',
+    body:
+      'A daily computer science trivia game at playedgecase.com. Seven "Name a ___" questions a day, 30 seconds each. Any right answer scores, and the less obvious it is, the more it is worth: bubble sort gets 10 points, sleep sort gets 100.',
+    points: [
+      'Every answer sits in one of four tiers (obvious, solid, obscure, edge case), and the reveal shows which 100-point answers you missed',
+      'Wrong guesses cost nothing but time, and a guess one typo away from an answer still counts',
+      '44 days of rounds written so far. Scores and streaks are saved only in your browser, with no account',
+      'One page and two scripts with no framework, and the fonts are served from the site itself',
+    ],
+    stack: ['JavaScript', 'No framework', 'Cloudflare Pages', 'Polar licence keys'],
+    facts: [['Questions a day', '7'], ['Per question', '30 seconds'], ['Rounds written', '44 days']],
+    links: [{ label: 'Play it', href: 'https://playedgecase.com/' }],
+    media: {
+      kind: 'phones',
+      shots: [
+        ['assets/edge/p-home.jpg', 'The start screen: Everyone says bubble sort, nobody says sleep sort, with four example answers worth 10, 30, 60 and 100 points'],
+        ['assets/edge/p-reveal.jpg', 'After answering Name a programming language with COBOL: plus 60, obscure, and the 100-point answers LOLCODE, HolyC, Plankalkul and ArnoldC'],
+        ['assets/edge/p-score.jpg', 'The result: 260 out of 700, seven coloured squares, a Copy result button and a countdown to the next round'],
+      ],
+    },
+    log: { first: '2026-12-23', last: '2026-12-24', commits: 0 }, // not in git yet; the flight log shows a dash
+  },
+  {
+    id: 'zoo',
+    name: 'Petting Zoo After Dark',
+    short: 'Petting Zoo',
+    flight: 'CM 109',
+    gate: 'A9',
+    date: '2026-12-23',
+    status: 'LIVE',
+    alt: 'ON ROBLOX',
+    kind: 'Roblox game',
+    accent: '#e0314b',
+    tagline: 'Feed the animals. Keep it quiet. Do not let Billy see you.',
+    body:
+      'A co-op night shift on Roblox for one to four friends. You feed crying animals for wages at Billy\'s Petting Zoo. At midnight the lights die, and Billy, the big friendly goat mascot, steps off his stage and hunts whoever he sees or hears.',
+    points: [
+      'A night is about three and a half minutes: dusk to learn the chores, then 150 seconds of Billy',
+      'Hungry pens cry louder until someone feeds them. Enough noise and Billy speeds up and heads for it; 15 seconds at full noise and the animals break out',
+      'Billy sees further when your flashlight is on and hears you sprint. Hay piles hide you, and corner speakers lure him away',
+      'Two bot co-workers, Dale and Pam, fill a quiet server: they fetch feed, cover pens left hungry and run from Billy',
+    ],
+    stack: ['Luau', 'Rojo', 'ProfileStore'],
+    facts: [['Public since', '23 Dec 2026'], ['Players', '1 to 4'], ['A night', '~3.5 minutes']],
+    links: [{ label: 'Play on Roblox', href: 'https://www.roblox.com/games/71720574669240/Petting-Zoo-After-Dark' }],
+    media: {
+      kind: 'wide',
+      shots: [
+        ['assets/zoo/cover.jpg', 'Store thumbnail: a goat mascot in overalls with his arms up in front of a red barn at night, two zoo workers and a sheep in front of him'],
+        ['assets/zoo/dusk.jpg', 'Dusk on night 1: Billy the goat waves from his stage while the task reads Grab feed at the barn'],
+        ['assets/zoo/feeding.jpg', 'Feeding the sheep pen for plus 10 wages, with the noise bar reading Quiet'],
+        ['assets/zoo/night.jpg', 'After midnight: the noise bar reads Too loud, and Billy is running out of the barn doorway in red light'],
+        ['assets/zoo/shop.jpg', 'The staff shop: Big Feed Bag, Running Shoes, Mega Flashlight and Pay Raise upgrades, and a sticker book tab'],
+      ],
+    },
+    log: { first: '2026-12-23', last: '2026-12-23', commits: 6 },
+  },
 ];
 
 // Rows at the bottom of the board for what is coming. Add a line when an idea gets a name.
 const SCHEDULED = [
-  { flight: 'CM 108', name: 'To be announced' },
-  { flight: 'CM 109', name: 'To be announced' },
+  { flight: 'CM 110', name: 'To be announced' },
+  { flight: 'CM 111', name: 'To be announced' },
 ];
 
 // The amber ticker under the board.
 const ANNOUNCEMENTS = [
   'Dent the hamster is fine. He is always fine',
-  'Please do not leave goblins unattended on the couch',
+  'Please do not leave trolls unattended on the couch',
+  'Billy the goat is not a registered support animal',
+  'Would the passenger who answered sleep sort please collect 100 points at gate A8',
   'Passengers for NetQuest: your packet may be routed through The City',
   'Bombs are not permitted in carry-on. They are already in the grid',
   'The Trapmaster has been chosen. Run',
