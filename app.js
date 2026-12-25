@@ -79,9 +79,8 @@
   }
 
   const board = $('board'), rowsEl = $('boardRows');
-  const monYY = (d) => day(d).toLocaleDateString('en-US', { month: 'short' }).toUpperCase() + String(day(d).getFullYear()).slice(2);
-  const ROWS = PROJECTS.map((p) => ({ p, href: '#gate-' + p.id, date: monYY(p.date), flight: p.flight, name: p.name, short: p.short, gate: p.gate, status: p.status }))
-    .concat(SCHEDULED.map((s) => ({ href: '#scheduled', date: '', flight: s.flight, name: s.name, gate: '--', status: 'SCHEDULED' })));
+  const ROWS = PROJECTS.map((p) => ({ p, href: '#gate-' + p.id, flight: p.flight, name: p.name, short: p.short, gate: p.gate, status: p.status }))
+    .concat(SCHEDULED.map((s) => ({ href: '#scheduled', flight: s.flight, name: s.name, gate: '--', status: 'SCHEDULED' })));
   let cols = [], destLen = 0;
 
   function layout() {
@@ -91,10 +90,10 @@
     // widths are in cells; a gap between groups is about one cell, the lamp about one and a half
     destLen = wide ? 24 : 17;
     cols = wide
-      ? [['date', 5, 'Date'], ['flight', 6, 'Flight'], ['dest', destLen, 'Destination'], ['gate', 2, 'Gt'], ['remarks', 10, 'Remarks']]
+      ? [['flight', 6, 'Flight'], ['dest', destLen, 'Destination'], ['gate', 2, 'Gt'], ['remarks', 10, 'Remarks']]
       : [['dest', destLen, 'Destination'], ['flight', 6, 'Flight'], ['remarks', 10, 'Remarks']];
-    const units = wide ? 5 + 6 + destLen + 2 + 10 + 4 + 1.6 : destLen + 0.2;
-    const unit = Math.min(26, inner / units);
+    const units = wide ? 6 + destLen + 2 + 10 + 3 + 1.6 : destLen + 0.2;
+    const unit = Math.min(28, inner / units);
     board.style.setProperty('--cell', Math.max(11, unit - 2).toFixed(2) + 'px');
     board.classList.toggle('narrow', !wide);
     return wide;
@@ -112,7 +111,7 @@
 
   function rowText(r, k) {
     if (k === 'dest') return r.name.length > destLen && r.short ? r.short : r.name;
-    return { date: r.date, flight: r.flight, gate: r.gate, remarks: r.showAlt && r.p ? r.p.alt : r.status }[k];
+    return { flight: r.flight, gate: r.gate, remarks: r.showAlt && r.p ? r.p.alt : r.status }[k];
   }
   function flapRows(instant) {
     rowsEl.querySelectorAll('.row').forEach((el, i) => {
