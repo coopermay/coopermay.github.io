@@ -1,14 +1,14 @@
-/* Airport wayfinding: coloured signs, black board, paper passes. Colour schemes are at the end of :root's block. */
+/* Airport wayfinding: sky-blue signs, black board, paper passes. To recolour the site, change --sign and --glow. */
 :root {
   color-scheme: light;
-  --sign: #ffd21f;    /* a sign's surface */
+  --sign: #9bdcff;    /* a sign's surface */
   --on-sign: #111214; /* what is written on a sign */
-  --glow: #ffd21f;    /* the bright colour on dark surfaces */
-  --paper-2: #ebe8df;
+  --glow: #9bdcff;    /* the bright colour on dark surfaces */
+  --paper-2: #e3e9ee;
   --ink: #111214;
-  --paper: #f3f1ea;
-  --card: #fffdf7;
-  --line: #d9d5c9;
+  --paper: #eef2f5;
+  --card: #fcfdff;
+  --line: #d2d7df;
   --muted: #5c5a54;
   --board: #0c0d0f;
   --flap: #f1ecdd;
@@ -314,17 +314,3 @@ ul { padding: 0; list-style: none; }
 .media-phones.with-wide .phone:nth-child(1) { transform: rotate(-3deg); }
 .media-phones.with-wide .phone:nth-child(2) { transform: rotate(3deg); }
 .media-phones.with-wide .phone:hover { transform: translateY(-8px) scale(1.02); }
-
-/* ---------- colour schemes: <html data-theme="blue">. Open the page with ?themes to try them ---------- */
-[data-theme="yellow"]    { --sign: #ffd21f; } /* so the picker's yellow dot stays yellow under another scheme */
-[data-theme="blue"]      { --sign: #0b3f95; --on-sign: #fff; --glow: #8fc4ff; --paper: #eef0f3; --paper-2: #e4e8ee; --card: #fcfdff; --line: #d2d7df; }
-[data-theme="green"]     { --sign: #0c6148; --on-sign: #fff; --glow: #6fe5ad; --paper: #f0f2ec; --paper-2: #e6e9e0; }
-[data-theme="tangerine"] { --sign: #ff7a3d; --glow: #ff8a52; }
-[data-theme="subway"]    { --sign: #111214; --on-sign: #fff; --glow: #fff; --paper: #f1f0ec; --paper-2: #e7e6e1; }
-[data-theme="sky"]       { --sign: #9bdcff; --glow: #9bdcff; --paper: #eef2f5; --paper-2: #e3e9ee; --card: #fcfdff; --line: #d2d7df; }
-[data-theme="pink"]      { --sign: #ff9ec4; --glow: #ff9ec4; --paper: #f6f0f1; --paper-2: #eee5e7; }
-.themes { position: fixed; left: 14px; bottom: 14px; z-index: 60; display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #fff; color: #111214; border: 3px solid #111214; border-radius: 999px; font: 700 13px var(--mono); box-shadow: 0 8px 24px rgb(0 0 0 / .25); }
-.themes button { width: 28px; height: 28px; border-radius: 50%; border: 3px solid #111214; background: var(--sign); }
-.themes button[aria-pressed="true"] { outline: 3px solid #111214; outline-offset: 2px; }
-.themes output { min-width: 9ch; text-transform: uppercase; letter-spacing: .08em; }
-@media (max-width: 600px) { .themes output { display: none; } }

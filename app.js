@@ -312,27 +312,6 @@
   $('schedGrid').innerHTML = SCHEDULED.map((s, i) =>
     `<div class="hold"><div class="gate-sign"><small>Gate</small><b>A${PROJECTS.length + i + 1}</b></div><p class="mono">${esc(s.flight)}</p><h3>${esc(s.name)}</h3><p>Gate held. Aircraft not yet built.</p></div>`).join('');
 
-  /* ---------- colour schemes: ?themes shows the picker, ?theme=blue opens in one ---------- */
-  const THEMES = ['yellow', 'blue', 'green', 'tangerine', 'subway', 'sky', 'pink'];
-  const query = new URLSearchParams(location.search);
-  if (query.has('themes') || query.has('theme')) {
-    const bar = document.createElement('div');
-    bar.className = 'themes';
-    bar.setAttribute('role', 'group');
-    bar.setAttribute('aria-label', 'Colour scheme');
-    bar.innerHTML = THEMES.map((t) => `<button type="button" data-theme="${t}" aria-label="${t}"></button>`).join('') + '<output></output>';
-    const pick = (t) => {
-      document.documentElement.dataset.theme = t;
-      bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.theme === t));
-      bar.querySelector('output').textContent = t;
-      document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--sign').trim();
-      history.replaceState(null, '', '?theme=' + t + location.hash);
-    };
-    bar.addEventListener('click', (e) => e.target.dataset.theme && pick(e.target.dataset.theme));
-    document.body.append(bar);
-    pick(THEMES.includes(query.get('theme')) ? query.get('theme') : 'yellow');
-  }
-
   /* ---------- clock, scroll plane, reveal ---------- */
   const clock = $('clock');
   const tock = () => { clock.textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); };
