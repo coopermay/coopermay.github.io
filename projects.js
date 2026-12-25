@@ -144,7 +144,10 @@ const PROJECTS = [
     ],
     stack: ['JavaScript', 'MapLibre GL', 'three.js', 'Python', 'Docker', 'Tailscale Funnel', 'ADS-B open data'],
     facts: [['First flight', '12 Dec 2026'], ['Files', 'one page, one server'], ['Commits', '11']],
-    links: [{ label: 'Source', href: 'https://github.com/coopermay/vector-flight-tracker' }],
+    links: [
+      { label: 'Try it', href: 'https://homelab.taild92ca0.ts.net:8443/' }, // the homelab's Tailscale Funnel address
+      { label: 'Source', href: 'https://github.com/coopermay/vector-flight-tracker' },
+    ],
     media: {
       kind: 'wide',
       shots: [
