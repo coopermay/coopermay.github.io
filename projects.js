@@ -39,9 +39,10 @@ const PROJECTS = [
       'Insights: a seven-day muscle map, and lifts that have gone three weeks without a new record',
       'Each new device needs the owner to approve it from an emailed link before it can log in',
       'Postgres migrations run on start; backup and restore are one script each',
+      'Built for bad gym signal: a half-filled set survives a failed refresh, and saving again after a lost reply keeps one set, not two',
     ],
     stack: ['FastAPI', 'SQLModel', 'PostgreSQL', 'React', 'TypeScript', 'Vite', 'TanStack Query', 'Docker', 'Tailscale'],
-    facts: [['In use since', 'Oct 2026'], ['Runs on', 'a home server'], ['Commits', '42']],
+    facts: [['In use since', 'Oct 2026'], ['Runs on', 'a home server'], ['Commits', '51']],
     links: [{ label: 'Source', href: 'https://github.com/coopermay/fitness-tracker' }],
     media: {
       kind: 'phones',
@@ -51,7 +52,7 @@ const PROJECTS = [
         ['assets/lift/p-map.jpg', 'Insights screen: front and back body figures shaded by sets in the last seven days, with a table per muscle group'],
       ],
     },
-    log: { first: '2026-09-30', last: '2026-12-24', commits: 42 },
+    log: { first: '2026-09-30', last: '2026-12-25', commits: 51 },
   },
   {
     id: 'netquest',
@@ -163,7 +164,7 @@ const PROJECTS = [
         ['assets/trolls/phone-can.jpg', 'A phone in Can You Though?: guess how many of the other two can do the tongue twister'],
       ],
     },
-    log: { first: '2026-12-23', last: '2026-12-24', commits: 15 },
+    log: { first: '2026-12-23', last: '2026-12-25', commits: 19 },
   },
   {
     id: 'tth',
@@ -309,11 +310,12 @@ const PROJECTS = [
     accent: '#e0314b',
     tagline: 'Feed the animals. Keep it quiet. Do not let Billy see you.',
     body:
-      'A co-op night shift on Roblox for one to four friends. You feed crying animals for wages at Billy\'s Petting Zoo. At midnight the lights die, and Billy, the big friendly goat mascot, steps off his stage and hunts whoever he sees or hears.',
+      'A co-op night shift on Roblox for one to four friends. You feed crying animals for wages at Billy\'s Petting Zoo. At midnight the lights die, and Billy, the big friendly goat mascot, steps off his stage and hunts whoever he sees or hears. Version 0.2, the Overtime Update, went out on 25 December.',
     points: [
-      'A night is about three and a half minutes: dusk to learn the chores, then 150 seconds of Billy',
       'Hungry pens cry louder until someone feeds them. Enough noise and Billy speeds up and heads for it; 15 seconds at full noise and the animals break out',
       'Billy sees further when your flashlight is on and hears you sprint. Hay piles hide you, and corner speakers lure him away',
+      'Night events from night 2: a power cut, an escaped animal to catch, and Rusty the Rooster, an old animatronic who crows and tells Billy where you are',
+      'After night 5 the weeks go into overtime: hungrier animals, a faster Billy and better pay. The staff shop sells pets, trails, flashlight beams and dances',
       'Two bot co-workers, Dale and Pam, fill a quiet server: they fetch feed, cover pens left hungry and run from Billy',
     ],
     stack: ['Luau', 'Rojo', 'ProfileStore'],
@@ -329,7 +331,7 @@ const PROJECTS = [
         ['assets/zoo/shop.jpg', 'The staff shop: Big Feed Bag, Running Shoes, Mega Flashlight and Pay Raise upgrades, and a sticker book tab'],
       ],
     },
-    log: { first: '2026-12-23', last: '2026-12-23', commits: 6 },
+    log: { first: '2026-12-23', last: '2026-12-25', commits: 20 },
   },
 ];
 
