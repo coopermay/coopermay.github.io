@@ -1,0 +1,9 @@
+/* The little status lamp, and which colour each status gets.
+   A status called "IN SERVICE" uses the class .s-in-service (lower case, spaces become dashes).
+   To add a status: add its colour to tokens.css, one line here, and its words to content/statuses.js. */
+.lamp { display: inline-block; width: .62em; height: .62em; border-radius: 50%; background: var(--c, var(--scheduled)); box-shadow: 0 0 0 2px rgb(0 0 0 / .12); flex: none; }
+.s-live { --c: var(--live); }
+.s-in-service { --c: var(--service); }
+.s-boarding { --c: var(--boarding); }
+.s-landed { --c: var(--landed); }
+.s-scheduled { --c: var(--scheduled); }

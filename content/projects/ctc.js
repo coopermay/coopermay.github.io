@@ -1,0 +1,35 @@
+// Crash Test Critters. Every field is explained in content/projects/_template.js and in the README.
+SITE.project({
+  id: 'ctc',
+  name: 'Crash Test Critters',
+  short: 'Crash Critters',
+  date: '2026-12-21', // the day it shipped (or first worked)
+  status: 'LIVE',
+  alt: 'ON ROBLOX', // the board flips to this now and then
+  kind: 'Roblox game',
+  accent: '#ff8a00',
+  tagline: 'Launch a hamster into a city. Smash as much of it as you can.',
+  body:
+    'A launch-and-smash simulator on Roblox. You swivel a cannon, time a power meter, and send a critter in a crash-test suit through a town made of bricks. Damage pays cash, cash buys crates, crates hatch stranger critters. The mascot, Dent, pops up after every crash with a thumbs-up. He is always fine.',
+  points: [
+    'Power meter with GOOD, PERFECT and a one-frame FRAME PERFECT zone, so there is something to get good at',
+    'Combo bounces, a slow-motion Crash Cam replay, and a Mega Tower the whole server brings down together',
+    'Collector layer: crate tiers, rarities, critters that follow you around like pets, a Crash Lab that earns while you are away',
+    'Leaderboards on the launch deck: Top Flyers, Top Smashers and This Server',
+    'The server decides every payout; launch maths, towns and pacing are covered by Jest-Lua specs',
+  ],
+  stack: ['Luau', 'Rojo', 'Wally', 'Roblox Studio MCP', 'Jest-Lua', 'Selene', 'StyLua'],
+  facts: [['Public since', '21 Dec 2026'], ['Server size', '6 players'], ['Commits', '86']],
+  links: [], // add { label: 'Play on Roblox', href: '...' } here
+  media: {
+    kind: 'wide',
+    shots: [
+      ['assets/ctc/cover.jpg', 'Store thumbnail: a hamster in a crash helmet and vest flying through a burst of coloured bricks, with a penguin and a frog behind him'],
+      ['assets/ctc/hud.jpg', 'In-game view from the cannon: a LAUNCH button, a cash counter, a Mega Tower timer, and a brick town in the distance'],
+      ['assets/ctc/lineup.jpg', 'Store thumbnail: five critters in crash gear, with a golden one on a pedestal in the middle'],
+      ['assets/ctc/meter.jpg', 'The power meter mid-sweep on a phone'],
+      ['assets/ctc/tower.jpg', 'Store thumbnail of the Mega Tower'],
+    ],
+  },
+  log: { first: '2026-12-15', last: '2026-12-24', commits: 86 },
+});

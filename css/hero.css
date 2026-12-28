@@ -1,0 +1,24 @@
+/* The big "Departures" sign and the two rods the board hangs from. */
+.hero { padding: 36px 0 72px; background:
+  linear-gradient(var(--paper), var(--paper)) padding-box,
+  var(--paper); }
+.bigsign { position: relative; display: grid; grid-template-columns: auto auto minmax(180px, 1fr); align-items: end; gap: 12px 28px; padding: 28px 32px 30px; background: var(--sign); color: var(--on-sign); border: 3px solid var(--ink); border-radius: 18px; }
+.bigsign-arrow { align-self: center; display: grid; place-items: center; width: clamp(56px, 10vw, 140px); aspect-ratio: 1; border-radius: 14%; background: var(--on-sign); }
+.bigsign-arrow svg { width: 66%; fill: var(--sign); }
+.bigsign h1 { font-size: clamp(50px, 10.4vw, 160px); font-weight: 700; line-height: .84; letter-spacing: -.055em; margin-left: -.04em; }
+.bigsign-sub { margin-top: 14px; font-size: clamp(15px, 1.6vw, 21px); font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.bigsign-sub .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--on-sign); }
+.bigsign-line { justify-self: end; max-width: 300px; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.35; font-weight: 500; padding-left: 18px; border-left: 3px solid var(--on-sign); }
+/* the two rods */
+.bigsign::before, .bigsign::after { content: ""; position: absolute; top: 100%; width: 10px; height: 31px; background: var(--ink); margin-top: 3px; }
+.bigsign::before { left: 12%; }
+.bigsign::after { right: 12%; }
+
+@media (max-width: 900px) {
+  .bigsign { grid-template-columns: auto 1fr; }
+  .bigsign-line { grid-column: 1 / -1; justify-self: stretch; max-width: none; padding: 14px 0 0; border-left: 0; border-top: 3px solid var(--ink); }
+}
+@media (max-width: 600px) {
+  .hero { padding: 18px 0 48px; }
+  .bigsign { padding: 18px; gap: 10px 14px; border-radius: 14px; }
+}

@@ -5,9 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cooper May · Departures</title>
 <meta name="description" content="Games, trackers and odd little machines built by Cooper May. Every project is a flight on the board.">
+<!-- the sign colour appears twice below (theme-color, and fill= in the icon, written %23 instead of #). Keep them the same as --sign in css/tokens.css -->
 <meta name="theme-color" content="#9bdcff">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%239bdcff'/><path d='M16 4c1.3 0 2 1.6 2 3.5V13l9 5.5v2.5l-9-2.8v5l3 2.300V27l-5-1.400L11 27v-1.500l3-2.300v-5L5 21v-2.500L14 13V7.500C14 5.600 14.700 4 16 4z' fill='%23111'/></svg>">
-<link rel="stylesheet" href="style.css">
+
+<!-- Styles: one file per part of the page. css/tokens.css holds every colour and font. -->
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/status.css">
+<link rel="stylesheet" href="css/signs.css">
+<link rel="stylesheet" href="css/topsign.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/board.css">
+<link rel="stylesheet" href="css/ticker.css">
+<link rel="stylesheet" href="css/legend.css">
+<link rel="stylesheet" href="css/gates.css">
+<link rel="stylesheet" href="css/media.css">
+<link rel="stylesheet" href="css/pass.css">
+<link rel="stylesheet" href="css/reveal.css">
+<link rel="stylesheet" href="css/flightlog.css">
+<link rel="stylesheet" href="css/scheduled.css">
+<link rel="stylesheet" href="css/info.css">
+<link rel="stylesheet" href="css/lightbox.css">
+<link rel="stylesheet" href="css/demo.css">
+<link rel="stylesheet" href="css/demo-hotcold.css">
 </head>
 <body>
 <a class="skip" href="#gates">Skip to the projects</a>
@@ -101,7 +122,34 @@
 </svg>
 
 <noscript><p style="padding:2rem;font:18px sans-serif">This page builds itself from a list of projects with JavaScript. Please turn it on to see the board.</p></noscript>
-<script src="projects.js"></script>
-<script src="app.js"></script>
+
+<!-- Scripts run top to bottom. Add a file by adding a line; remove a part of the page by removing its line. -->
+<script src="js/core.js"></script>
+
+<!-- content: the words and the order. This is what you edit most. -->
+<script src="content/me.js"></script>
+<script src="content/settings.js"></script>
+<script src="content/statuses.js"></script>
+<script src="content/board.js"></script>
+<script src="js/load-projects.js"></script><!-- loads content/projects/<id>.js for every id in content/board.js -->
+<script src="js/flights.js"></script>
+
+<!-- one file per part of the page -->
+<script src="js/topsign.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/flap.js"></script>
+<script src="js/board.js"></script>
+<script src="js/ticker.js"></script>
+<script src="js/legend.js"></script>
+<script src="js/media.js"></script>
+<script src="js/pass.js"></script>
+<script src="js/demos/hotcold.js"></script>
+<script src="js/gates.js"></script>
+<script src="js/lightbox.js"></script>
+<script src="js/flightlog.js"></script>
+<script src="js/scheduled.js"></script>
+<script src="js/info.js"></script>
+<script src="js/reveal.js"></script>
 </body>
 </html>

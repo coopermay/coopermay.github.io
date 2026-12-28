@@ -1,0 +1,14 @@
+/* The footer ("Information"): the words about you, the big links, and the small print. */
+.info { background: var(--sign); color: var(--on-sign); border-top: 3px solid var(--ink); padding: 72px 0 26px; }
+.info-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: start; }
+.info-about { margin-top: 24px; font-size: clamp(19px, 2.1vw, 26px); line-height: 1.35; font-weight: 500; max-width: 26em; text-wrap: pretty; }
+.info-links a { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 3px solid var(--on-sign); font-size: clamp(30px, 4.4vw, 56px); font-weight: 700; letter-spacing: -.045em; line-height: 1; text-decoration: none; transition: padding .18s; }
+.info-links li:first-child a { border-top: 3px solid var(--on-sign); }
+.info-links a:hover { padding-left: 14px; }
+.info-links svg { width: .9em; }
+.colophon { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 64px; font-size: 14px; }
+.colophon a { margin-left: auto; font-weight: 700; }
+
+@media (max-width: 900px) {
+  .info-grid { grid-template-columns: minmax(0, 1fr); }
+}

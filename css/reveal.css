@@ -1,0 +1,6 @@
+/* Sections slide in once, the first time they are scrolled to. js/reveal.js adds the class .in. */
+@media (prefers-reduced-motion: no-preference) {
+  .gate .gate-head, .gate .media, .gate .pass, .log .wrap, .sched .wrap { opacity: 0; transform: translateY(28px); transition: opacity .6s, transform .6s cubic-bezier(.2, .7, .2, 1); }
+  .gate .pass { transition-delay: .12s; }
+  .in .gate-head, .in .media, .in .pass, .in.log .wrap, .in.sched .wrap { opacity: 1; transform: none; }
+}
