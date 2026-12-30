@@ -10,15 +10,17 @@ SITE.project({
   accent: '#00a8a8',
   tagline: 'Type a flight number. Ride along in 3D.',
   body:
-    'Enter UA 782 or DL 1234 and follow the real aircraft over a night-lights or satellite map, from a chase camera, an orbit, or the cockpit with working instruments. It is one page and a small Python server that shares and caps requests so the public data sources are not hammered.',
+    'Enter UA 782 or DL 1234 and follow the real aircraft over a night-lights or satellite map, from a chase camera, an orbit, or the cockpit with working instruments. If you do not know the number, find the flight by where it is coming from and going to. It is one page and a small Python server that shares and caps requests so the public data sources are not hammered.',
   points: [
-    'Chase, orbit and cockpit cameras that stay locked on the aircraft, with a model for each aircraft type',
-    'The path flown, an arrival estimate, destination weather, nearby traffic, rain radar, the day and night line, and the ISS',
-    'With nothing tracked, it tours interesting flights that are in the air right now',
+    'Chase, orbit and cockpit cameras that stay locked on the aircraft, and 352 aircraft types drawn with their own shape',
+    'One line across the bottom shows the whole flight, with altitude, speed, distance to go, arrival estimate and destination weather under it',
+    'Flight finder: give it from, to and a landing time and it lists the flights in the air on that route',
+    'Browse plane types: pick a maker and a model to see every one that is flying, on the map and in a list',
+    'Nearby traffic, rain radar, the day and night line and the ISS, and a tour of interesting live flights when nothing is tracked',
     'Runs in Docker on a homelab and is shared through a Tailscale Funnel link, with no ports opened',
   ],
   stack: ['JavaScript', 'MapLibre GL', 'three.js', 'Python', 'Docker', 'Tailscale Funnel', 'ADS-B open data'],
-  facts: [['First flight', '12 Dec 2026'], ['Files', 'one page, one server'], ['Commits', '11']],
+  facts: [['First flight', '12 Dec 2026'], ['Files', 'one page, one server'], ['Commits', '16']],
   links: [
     { label: 'Try it', href: 'https://homelab.taild92ca0.ts.net:8443/' }, // the homelab's Tailscale Funnel address
     { label: 'Source', href: 'https://github.com/coopermay/vector-flight-tracker' },
@@ -26,10 +28,12 @@ SITE.project({
   media: {
     kind: 'wide',
     shots: [
-      ['assets/vector/chase-london.jpg', 'Chase camera behind a Japan Airlines A350 over London on the satellite map, lined up on Heathrow, with its route, altitude, speed, arrival time, destination weather and a nearby-traffic radar in panels around the map'],
-      ['assets/vector/cockpit-sanfrancisco.jpg', 'Cockpit camera on a United 737 descending over San Francisco Bay: the hills of the Peninsula through the windscreen, a head-up display and three working instruments below'],
-      ['assets/vector/orbit-hongkong.jpg', 'Orbit camera circling a Cathay Pacific A321 over the mountains and towers of Hong Kong on the satellite map, with the path it has flown drawn behind it'],
+      ['assets/vector/chase-newyork.jpg', 'Chase camera behind an American Airlines A321 over New York on the satellite map, lined up on LaGuardia, with the whole flight from Tampa drawn as one line along the bottom and its altitude, speed, distance to go and arrival time under it'],
+      ['assets/vector/cockpit-chicago.jpg', 'Cockpit camera on a Delta A320 descending over Chicago: the city through the windscreen, a head-up display, three working instruments below and a tag marking the Space Station'],
+      ['assets/vector/orbit-seattle.jpg', 'Orbit camera circling an Alaska Airlines 737 over the Seattle waterfront on the satellite map, with the path it has flown drawn behind it'],
+      ['assets/vector/types-a380.jpg', 'Browse plane types: every Airbus A380 in the air, 25 of them, marked on a world map and listed with altitude and speed'],
+      ['assets/vector/find-route.jpg', 'Flight finder: London to New York lists four flights in the air with their landing times, soonest first'],
     ],
   },
-  log: { first: '2026-12-12', last: '2026-12-22', commits: 11 },
+  log: { first: '2026-12-12', last: '2026-12-30', commits: 16 },
 });
