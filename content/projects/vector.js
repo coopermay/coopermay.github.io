@@ -26,9 +26,9 @@ SITE.project({
   media: {
     kind: 'wide',
     shots: [
-      ['assets/vector/chase.jpg', 'Chase camera behind a Lufthansa A380 over city lights at night, with its route, altitude, speed, arrival time, destination weather and a nearby-traffic radar in panels around the map'],
-      ['assets/vector/cockpit.jpg', 'Cockpit camera: the view through the windscreen at dusk with a head-up display and three working instruments below'],
-      ['assets/vector/orbit.jpg', 'Orbit camera circling the aircraft above the lights of a city, with the flight path drawn in pink'],
+      ['assets/vector/chase-london.jpg', 'Chase camera behind a Japan Airlines A350 over London on the satellite map, lined up on Heathrow, with its route, altitude, speed, arrival time, destination weather and a nearby-traffic radar in panels around the map'],
+      ['assets/vector/cockpit-sanfrancisco.jpg', 'Cockpit camera on a United 737 descending over San Francisco Bay: the hills of the Peninsula through the windscreen, a head-up display and three working instruments below'],
+      ['assets/vector/orbit-hongkong.jpg', 'Orbit camera circling a Cathay Pacific A321 over the mountains and towers of Hong Kong on the satellite map, with the path it has flown drawn behind it'],
     ],
   },
   log: { first: '2026-12-12', last: '2026-12-22', commits: 11 },
