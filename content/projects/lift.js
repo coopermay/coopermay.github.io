@@ -13,7 +13,7 @@ SITE.project({
   points: [
     'Scan a machine: hold the phone still on it and the photo takes itself, then every lift you have done there is listed with the goal to beat',
     'Body-map figures light up the muscles you trained, and the home screen queues the groups you have left longest',
-    'Insights: a seven-day muscle map, and lifts that have gone three weeks without a new record. A new record gets a popup with an animal GIF',
+    'Insights: a seven-day muscle map, and lifts that have gone three weeks without a new record',
     'Each new device needs the owner to approve it from an emailed link before it can log in',
     'Postgres migrations run on start; backup and restore are one script each',
     'Built for bad gym signal: a half-filled set survives a failed refresh, and saving again after a lost reply keeps one set, not two',

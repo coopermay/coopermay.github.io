@@ -69,7 +69,7 @@ Double-clicking `index.html` also opens the site, with no Terminal needed.
 node check.js
 ```
 
-It prints `ok: 10 projects, 38 images, 2 videos, 2 held gates` when everything is fine. Otherwise it prints one line per problem, saying which file to open and what is wrong:
+It prints `ok: 12 projects, 45 images, 2 videos, 2 held gates` when everything is fine. Otherwise it prints one line per problem, saying which file to open and what is wrong:
 
 ```
 FIX: content/projects/tth.js: status "FLYING" is not one of LIVE, IN SERVICE, BOARDING, LANDED
@@ -158,7 +158,7 @@ Anything you put here is public.
 
 ### Edit a project
 
-Each project is one file: `content/projects/<id>.js`. The nine there now are `lift`, `netquest`, `vector`, `trolls`, `tth`, `edge`, `ctc`, `trapmaster` and `zoo`.
+Each project is one file: `content/projects/<id>.js`. The twelve there now are `lift`, `hand`, `netquest`, `vector`, `trolls`, `tth`, `edge`, `goalfish`, `touchbar`, `ctc`, `trapmaster` and `zoo`.
 
 Open the file and change the words. Every field:
 
@@ -196,7 +196,7 @@ order: ['lift', 'netquest', 'vector', 'trolls', 'tth', 'edge', 'ctc', 'trapmaste
 
 The first name is the top row and the first gate down the page. Flight numbers (CM 101, CM 102, ...), gates (A1, A2, ...) and seats follow by themselves.
 
-One thing to check after a reorder: one announcement in the same file says "gate A6", which is Edge Case's gate. If Edge Case moves, change the number.
+One thing to check after a reorder: one announcement in the same file says "gate A7", which is Edge Case's gate. If Edge Case moves, change the number.
 
 ### Add a project
 
