@@ -33,6 +33,7 @@ SITE.project({
     // kind: 'square' one square picture or gif
     kind: 'wide',
     // each picture is [file, description]. The description is read out by screen readers and shown under the full-size picture.
+    // a video is [file.mp4, description, poster picture]: ['assets/template/demo.mp4', 'What the film shows', 'assets/template/poster.jpg']
     shots: [
       ['assets/template/one.jpg', 'What is in this picture, in a sentence'],
       ['assets/template/two.jpg', 'What is in this other picture'],

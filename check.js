@@ -43,7 +43,8 @@ if (SITE && SITE.flights) {
   const DATE = /^\d{4}-\d{2}-\d{2}$/;
   const onBoard = (where, text) => { if (!BOARD.test(String(text).toUpperCase())) errors.push(`${where}: "${text}" has a character the board cannot show (letters, digits, space and / : - . & ! only)`); };
   const link = (where, l) => { if (!l || !l.label || !/^(https:\/\/|mailto:)/.test(l.href || '')) errors.push(`${where}: every link needs a label and an href that starts with https:// or mailto:`); };
-  let images = 0;
+  let images = 0, videos = 0;
+  const isVideo = (src) => /\.(mp4|webm)$/i.test(src || '');
 
   // --- content/me.js
   const me = SITE.me || {};
@@ -105,16 +106,20 @@ if (SITE && SITE.flights) {
     if (!['wide', 'phones', 'square'].includes(m.kind)) errors.push(`${at}: media.kind must be 'wide', 'phones' or 'square'`);
     if (!Array.isArray(m.shots)) errors.push(`${at}: media.shots must be a list in [ ] (use [] for none)`);
     for (const shot of [...(Array.isArray(m.shots) ? m.shots : []), ...(m.phones || [])]) {
-      const [src, alt] = Array.isArray(shot) ? shot : [];
-      images++;
+      const [src, alt, poster] = Array.isArray(shot) ? shot : [];
+      if (isVideo(src)) videos++; else images++;
       if (!src || !exists(src)) errors.push(`${at}: picture ${src} does not exist`);
       if (!alt || alt.length <= 10) errors.push(`${at}: picture ${src} needs a description of more than 10 letters`);
+      if (isVideo(src)) {
+        if (!poster || isVideo(poster) || !exists(poster)) errors.push(`${at}: video ${src} needs a poster picture that exists, as the third item: ['file.mp4', 'description', 'poster.jpg']`);
+        if (exists(src) && fs.statSync(here(src)).size > 25e6) warnings.push(`${at}: video ${src} is over 25 MB, which is slow to load (GitHub refuses files over 100 MB)`);
+      } else if (src && !/\.(jpe?g|png|gif|webp|svg)$/i.test(src)) errors.push(`${at}: ${src} is not a kind of picture or video the page can show (jpg, png, gif, webp, mp4, webm)`);
     }
     const log = p.log || {};
     if (!DATE.test(log.first || '') || !DATE.test(log.last || '') || typeof log.commits !== 'number') errors.push(`${at}: log needs first and last dates like 2026-01-31 and a commits number`);
   }
 
-  if (!errors.length) console.log(`ok: ${SITE.flights.length} projects, ${images} images, ${SITE.held.length} held gates`);
+  if (!errors.length) console.log(`ok: ${SITE.flights.length} projects, ${images} images, ${videos} videos, ${SITE.held.length} held gates`);
 }
 
 for (const w of warnings) console.log('note: ' + w);

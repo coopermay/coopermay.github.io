@@ -12,7 +12,7 @@
 .thumb[aria-pressed="true"] { opacity: 1; box-shadow: 0 0 0 3px var(--accent); }
 .media-phones { display: flex; justify-content: center; gap: clamp(10px, 2vw, 22px); padding: 18px 6px 26px; }
 .phone { flex: 1 1 0; max-width: 220px; border: 6px solid var(--ink); border-radius: clamp(18px, 2.6vw, 30px); overflow: hidden; background: #000; box-shadow: 8px 8px 0 var(--accent); cursor: zoom-in; transition: transform .2s; }
-.phone img { width: 100%; aspect-ratio: 780 / 1688; object-fit: cover; object-position: top; }
+.phone img, .phone video { display: block; width: 100%; aspect-ratio: 780 / 1688; object-fit: cover; object-position: top; }
 .phone:nth-child(1) { transform: rotate(-3deg) translateY(10px); }
 .phone:nth-child(2) { transform: translateY(-10px); }
 .phone:nth-child(3) { transform: rotate(3deg) translateY(10px); }
@@ -22,10 +22,16 @@
 .media-empty b { font-size: clamp(30px, 5vw, 64px); line-height: .9; letter-spacing: -.05em; }
 .media-empty svg { width: 64px; justify-self: end; transform: rotate(45deg); }
 
+/* a video among the screenshots: its poster picture with a round play badge on top (the triangle's colour is --ink, written out) */
+.is-video { position: relative; }
+.is-video::after { content: ""; position: absolute; left: 50%; top: 50%; width: 20%; max-width: 104px; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 3px solid var(--ink); background: var(--sign) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9.500 6.500v11l8.500-5.500z' fill='%23111214'/></svg>") center / 62% no-repeat; }
+.thumb.is-video::after { width: 38%; border-width: 2px; }
+.shot.is-video::after { left: 4%; top: auto; bottom: 7%; width: 13%; transform: none; } /* in the corner of the big one, so it does not hide the middle of the picture */
+
 /* phone screenshots shown in a row under wide ones (a project with media.phones) */
 .media-phones.with-wide { padding: 26px 6px 8px; }
 .media-phones.with-wide .phone { max-width: 150px; }
-.media-phones.with-wide .phone img { aspect-ratio: 390 / 844; }
+.media-phones.with-wide .phone img, .media-phones.with-wide .phone video { aspect-ratio: 390 / 844; }
 .media-phones.with-wide .phone:nth-child(1) { transform: rotate(-3deg); }
 .media-phones.with-wide .phone:nth-child(2) { transform: rotate(3deg); }
 .media-phones.with-wide .phone:hover { transform: translateY(-8px) scale(1.02); }

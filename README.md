@@ -69,7 +69,7 @@ Double-clicking `index.html` also opens the site, with no Terminal needed.
 node check.js
 ```
 
-It prints `ok: 9 projects, 35 images, 2 held gates` when everything is fine. Otherwise it prints one line per problem, saying which file to open and what is wrong:
+It prints `ok: 10 projects, 38 images, 2 videos, 2 held gates` when everything is fine. Otherwise it prints one line per problem, saying which file to open and what is wrong:
 
 ```
 FIX: content/projects/tth.js: status "FLYING" is not one of LIVE, IN SERVICE, BOARDING, LANDED
@@ -244,6 +244,32 @@ phones: [['assets/maze/phone.jpg', 'The game on a phone, mid-level']],
 With no pictures at all (`shots: []`), the gate shows a coloured poster with the project's name.
 
 Keep pictures small (under about 300 KB each) so the page stays fast. JPG for screenshots.
+
+### Add a video
+
+A video goes in the same list as the pictures. It has a third item: a **poster**, the picture shown until the video plays.
+
+```js
+shots: [
+  ['assets/maze/demo.mp4', 'A 30-second film of the maze being solved', 'assets/maze/poster.jpg'],
+  ['assets/maze/level.jpg', 'Level three, half solved'],
+],
+```
+
+What it does depends on the layout:
+
+| `kind` | What a video does |
+| --- | --- |
+| `'wide'` or `'square'` | Shows the poster with a round play badge. Clicking it opens the video full size, with sound and controls |
+| `'phones'` (and the `phones` row) | Plays inside the phone frame, silently, on a loop, while it is on screen. Clicking it opens it full size with controls |
+
+Three things to get right:
+
+1. **The file must be an `.mp4` in H.264.** An iPhone screen recording is usually HEVC, which Chrome and Firefox will not play. Convert it first: open it in QuickTime Player, then File, Export As, 1080p, and untick "Use HEVC". Or in Terminal: `avconvert --source in.MOV --preset Preset1280x720 --output out.mp4`.
+2. **Keep it small.** Under about 20 MB, and much less for a phone clip. The file is only fetched when a visitor reaches it, but it still has to arrive. GitHub refuses any file over 100 MB.
+3. **Make the poster a frame from the video**, the same shape as the video, so nothing jumps when it starts. Pause the video, take a screenshot, save it as a JPG.
+
+Visitors who have asked their device for less motion get the poster in the phone frame and can still click to play.
 
 ### Remove or hide a project
 
@@ -600,6 +626,8 @@ To add a file, add a line to `index.html`. To take a part of the page away, remo
 **A name is cut off on the board.** It is longer than the board has flaps for. Add a `short` name of 17 letters or fewer.
 
 **A letter on the board shows as a blank.** The board only has capitals, digits, space and `/ : - . & !`. Reword the name.
+
+**A video does not play, or shows only in Safari.** It is HEVC, not H.264. Convert it (see [Add a video](#add-a-video)).
 
 **A picture does not show.** The file name in the project's file does not match the real file exactly. Capital letters count: `Cover.jpg` is not `cover.jpg`. It may work on your Mac and still fail on the live site for this reason.
 

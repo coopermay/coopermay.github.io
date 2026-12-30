@@ -20,5 +20,7 @@ const SITE = {
     // 'IN SERVICE' -> 's-in-service', the class css/status.css colours
     statusClass: (s) => 's-' + s.toLowerCase().replace(/\s+/g, '-'),
     reducedMotion: () => matchMedia('(prefers-reduced-motion: reduce)').matches,
+    // a shot is a video when its file name ends in .mp4 or .webm
+    isVideo: (src) => /\.(mp4|webm)$/i.test(src),
   },
 };

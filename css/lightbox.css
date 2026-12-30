@@ -1,6 +1,8 @@
 /* The full-size picture that opens when a screenshot is clicked. */
 .lightbox { border: 0; padding: 0; background: none; max-width: 94vw; max-height: 94vh; color: #fff; overflow: visible; }
 .lightbox::backdrop { background: rgb(8 9 10 / .88); }
-.lightbox img { max-width: 94vw; max-height: 82vh; border: 3px solid var(--glow); border-radius: 12px; background: #000; }
+.lightbox img, .lightbox video { max-width: 94vw; max-height: 82vh; border: 3px solid var(--glow); border-radius: 12px; background: #000; }
+.lightbox video { display: block; }
+.lightbox [hidden] { display: none; } /* only one of the picture and the video shows at a time */
 .lightbox p { margin-top: 12px; font-size: 15px; max-width: 60em; }
 .lightbox-close { position: absolute; top: -14px; right: -14px; width: 40px; height: 40px; border-radius: 50%; background: var(--sign); color: var(--on-sign); font-size: 26px; font-weight: 700; line-height: 1; border: 3px solid var(--ink); }
