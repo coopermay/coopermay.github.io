@@ -26,7 +26,7 @@ SITE.project({
     shots: [
       ['assets/touchbar/cities.jpg', 'Close-ups of five cities on the bar: New York by day with an airliner, Chicago at dusk with a banner saying Touch anything, San Francisco, Las Vegas and Seattle at night'],
       ['assets/touchbar/bars.jpg', 'Six whole bars: a freight train and a helicopter in New York at night, fireworks over Chicago, a lake with a sailboat and jet skis, a farm at dusk, San Francisco and Las Vegas'],
-      ['assets/touchbar/times.jpg', 'The same stretch of country with a passenger train at four times of day: dawn, midday, sunset and night'],
+      ['assets/touchbar/times.jpg', 'New York on the bar at four times of day: dawn with a freight train, midday with a white express, sunset, and night with the moon over the skyline'],
       ['assets/touchbar/shapes.jpg', 'The eight shape patterns: triangles, beads on strings, cubes, curls, polygons, twisted ribbons, hexagons and chevrons, all in rainbow colours'],
     ],
   },
