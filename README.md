@@ -69,7 +69,7 @@ Double-clicking `index.html` also opens the site, with no Terminal needed.
 node check.js
 ```
 
-It prints `ok: 12 projects, 46 images, 2 videos, 2 held gates` when everything is fine. Otherwise it prints one line per problem, saying which file to open and what is wrong:
+It prints `ok: 12 projects, 49 images, 2 videos, 2 held gates` when everything is fine. Otherwise it prints one line per problem, saying which file to open and what is wrong:
 
 ```
 FIX: content/projects/tth.js: status "FLYING" is not one of LIVE, IN SERVICE, BOARDING, LANDED
