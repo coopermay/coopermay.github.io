@@ -19,7 +19,7 @@ SITE.project({
   stack: ['JavaScript', 'three.js', 'No build step', 'GitHub Pages'],
   facts: [['Worlds', '3'], ['Zones', '16'], ['Chapter games', '12']],
   links: [
-    { label: 'Play it', href: 'https://coopermay.github.io/netquest/' },
+    { label: 'Play it', href: 'https://may.lc/netquest/' },
     { label: 'Source', href: 'https://github.com/coopermay/netquest' },
   ],
   media: {

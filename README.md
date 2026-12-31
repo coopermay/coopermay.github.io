@@ -2,7 +2,7 @@
 
 A portfolio site that looks like an airport. Every project is a flight on the departures board, with its own gate and boarding pass further down the page.
 
-Live at https://coopermay.github.io/
+Live at https://may.lc/ (the address may.lc is set by the `CNAME` file; https://coopermay.github.io/ forwards to it)
 
 It is plain HTML, CSS and JavaScript. There is nothing to install and nothing to build: you edit a file, save it, and reload the page.
 
