@@ -3,6 +3,10 @@
    One flat dark surface, one off-white for text, one corner size, no glows, no gradients, no shadows.
    Things are grouped by space and thin rules, not by boxes. The first project is the big one, the next two are medium, the rest small. */
 
+/* ---------- THE FONT: IBM Plex Sans. One file holds every weight, and it is kept on this site, so nothing is fetched from anyone else.
+   To change font: put the new .woff2 file in assets/fonts/, name it here and in --sans below, and in the preload line in index.html. ---------- */
+@font-face { font-family: "IBM Plex Sans"; src: url(../assets/fonts/ibm-plex-sans.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+
 /* ---------- COLOURS, FONTS AND SIZES. Change a value here and the whole site follows. ---------- */
 :root {
   color-scheme: dark;
@@ -13,7 +17,7 @@
   --soft: #cfccc4;     /* the bullet points in a write-up */
   --mute: #9d9a92;     /* secondary text */
   --r: 4px;            /* the only corner size */
-  --sans: "Avenir Next", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; /* the ones after the first show only until the font file arrives */
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; /* numbers in the commits list, and the playable demo */
   /* the five text sizes, and no others */
   --s1: .8125rem; --s2: 1rem; --s3: 1.25rem; --s4: 1.75rem; --s5: clamp(3.2rem, 10.5vw, 8rem);

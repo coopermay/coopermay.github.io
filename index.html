@@ -8,6 +8,8 @@
 <!-- the page colour appears twice below (theme-color, and fill= in the icon, written %23 instead of #). Keep them the same as --bg in css/site.css -->
 <meta name="theme-color" content="#131312">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23131312'/><text x='16' y='22' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='15' fill='%23ecebe6'>CM</text></svg>">
+<!-- the font is fetched at once, alongside the style, so text spends as little time as possible in the stand-in font -->
+<link rel="preload" href="assets/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>

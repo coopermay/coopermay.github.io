@@ -11,7 +11,13 @@ const errors = [], warnings = [];
 const html = read('index.html');
 const scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
 const styles = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1]);
-for (const f of [...scripts, ...styles]) if (!exists(f)) errors.push(`index.html asks for ${f}, which does not exist`);
+const preloads = [...html.matchAll(/<link rel="preload" href="([^"]+)"/g)].map((m) => m[1]);
+for (const f of [...scripts, ...styles, ...preloads]) if (!exists(f)) errors.push(`index.html asks for ${f}, which does not exist`);
+// files the stylesheets name, such as the font
+for (const css of styles.filter(exists)) for (const m of read(css).matchAll(/url\(([^)]+)\)/g)) {
+  const f = path.join(path.dirname(css), m[1].replace(/["']/g, ''));
+  if (!exists(f)) errors.push(`${css} asks for ${f}, which does not exist`);
+}
 for (const name of fs.readdirSync(here('js'))) if (name.endsWith('.js') && !scripts.includes('js/' + name)) warnings.push(`js/${name} is not listed in index.html, so the page does not use it`);
 for (const name of fs.readdirSync(here('content/projects'))) {
   if (name.endsWith('.js') && !name.startsWith('_') && !scripts.includes('content/projects/' + name)) warnings.push(`content/projects/${name} is not listed in index.html, so it is not shown`);

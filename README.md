@@ -210,9 +210,11 @@ Every look is in `css/site.css`. The top of it is the part you will want:
 | `--line` | Thin rules |
 | `--ink`, `--soft`, `--mute` | Text: main, bullet points, secondary |
 | `--r` | The one corner size |
-| `--sans`, `--mono` | The fonts |
+| `--sans`, `--mono` | The fonts. `--sans` is IBM Plex Sans, a file kept in `assets/fonts/`; `--mono` is whatever code font the visitor's device has |
 | `--s1` to `--s5` | The five text sizes, small to huge. Nothing uses any other size |
 | `--fast` | How long anything takes to respond to the mouse, and the panel to open |
+
+**To change the font:** put the new `.woff2` file in `assets/fonts/`, then name it in three places: the `@font-face` line at the very top of `css/site.css`, `--sans` just below it, and the `preload` line near the top of `index.html`. To go back to no font file at all, delete the `@font-face` and `preload` lines and take the first name out of `--sans`.
 
 The rest of the file is in the order of the page, each part under a heading comment: the basics, the top, section headings, tiles, buttons, commits, footer, the write-up, narrower screens.
 
@@ -231,9 +233,9 @@ The design has a few rules that keep it from looking generic. If you change it, 
 - **Everything is named in `index.html`.** The browser sees every file it needs in one look and fetches them together. No file loads another file.
 - **A write-up costs nothing to open.** Its words are already in memory, so the panel opens in the same instant as the click. Pointing at a project fetches its first full-size picture, so that is ready too.
 - **Videos wait.** A clip is not fetched until it is about to play, and the top one starts only after the page has finished loading.
-- **No fonts to download, no libraries, no trackers.** The page, its style, its scripts and all the words are about 60 KB together, before compression.
+- **One small font, no libraries, no trackers.** The font is a single 40 KB file kept on this site and fetched alongside the style. The page, its style, its scripts and all the words are about 60 KB together, before compression.
 
-To keep it that way: run `node small.js` after adding pictures, keep clips short, and do not add a web font or a library without a reason worth a slower page.
+To keep it that way: run `node small.js` after adding pictures, keep clips short, and do not add a second font or a library without a reason worth a slower page.
 
 ---
 
@@ -265,6 +267,7 @@ js/
 
 assets/<id>/            a project's pictures and videos
 assets/<id>/small/      their small copies, made by small.js
+assets/fonts/           the site's font (IBM Plex Sans) and its licence
 assets/hand/Hand-Fishing.dmg   the Hand Fishing download. Do not move or rename: the link points at it
 ```
 
