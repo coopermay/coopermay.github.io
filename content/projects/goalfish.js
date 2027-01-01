@@ -16,11 +16,11 @@ SITE.project({
     'Three arenas: Classic, Low gravity and Bumpers',
     'Every third win earns three keys to a room of nine chests. The coins buy six fish and six balls, which change looks only',
     'The physics and the bot have no drawing in them, so a test file runs kickoffs, the physics and the bot without a screen',
-    'The whole game is one HTML file with its font built in, so it works offline. The iPhone app is a 59-line Swift wrapper that keeps the save where iOS will not clear it',
+    'The whole game is one HTML file with its font built in, so it works offline. The iPhone app is a 77-line Swift wrapper that keeps the save where iOS will not clear it',
   ],
   stack: ['JavaScript', 'Canvas', 'No dependencies', 'Swift', 'WKWebView'],
-  facts: [['To win', '3 goals'], ['Arenas', '3'], ['Game file', '766 lines']],
-  links: [], // not published anywhere yet
+  facts: [['To win', '3 goals'], ['Arenas', '3'], ['Game file', '950 lines']],
+  links: [], // the repo is private, so no Source link
   media: {
     kind: 'phones',
     shots: [
@@ -29,5 +29,5 @@ SITE.project({
       ['assets/goalfish/p-store.jpg', 'The store: six fish from Goldie to Fish stick and six balls from Soccer to Starfish, each with a price in coins'],
     ],
   },
-  log: { first: '2026-12-26', last: '2026-12-29', commits: 0 }, // not in git yet; the flight log shows a dash
+  log: { first: '2026-12-26', last: '2026-12-31', commits: 1 }, // put in git whole on 31 Dec 2026, so the count starts there
 });

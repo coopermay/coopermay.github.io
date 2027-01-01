@@ -14,13 +14,14 @@ SITE.project({
   points: [
     'Chase, orbit and cockpit cameras that stay locked on the aircraft, and 352 aircraft types drawn with their own shape',
     'One line across the bottom shows the whole flight, with altitude, speed, distance to go, arrival estimate and destination weather under it',
-    'Flight finder: give it from, to and a landing time and it lists the flights in the air on that route',
+    'Flight finder: give it from, to and a landing time and it lists the flights in the air on that route. Airports are suggested busiest first, with their passengers a year',
+    'When a flight has no listed route, it works out where an airliner is likely going from its heading, height, climb and the airports its airline uses, and says how sure it is',
     'Browse plane types: pick a maker and a model to see every one that is flying, on the map and in a list',
     'Nearby traffic, rain radar, the day and night line and the ISS, and a tour of interesting live flights when nothing is tracked',
     'Runs in Docker on a homelab and is shared through a Tailscale Funnel link, with no ports opened',
   ],
   stack: ['JavaScript', 'MapLibre GL', 'three.js', 'Python', 'Docker', 'Tailscale Funnel', 'ADS-B open data'],
-  facts: [['First flight', '12 Dec 2026'], ['Files', 'one page, one server'], ['Commits', '16']],
+  facts: [['First flight', '12 Dec 2026'], ['Files', 'one page, one server'], ['Commits', '21']],
   links: [
     { label: 'Try it', href: 'https://homelab.taild92ca0.ts.net:8443/' }, // the homelab's Tailscale Funnel address
     { label: 'Source', href: 'https://github.com/coopermay/vector-flight-tracker' },
@@ -35,5 +36,5 @@ SITE.project({
       ['assets/vector/find-route.jpg', 'Flight finder: London to New York lists four flights in the air with their landing times, soonest first'],
     ],
   },
-  log: { first: '2026-12-12', last: '2026-12-30', commits: 16 },
+  log: { first: '2026-12-12', last: '2026-12-31', commits: 21 },
 });

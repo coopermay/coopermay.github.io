@@ -14,12 +14,13 @@ SITE.project({
     'Scan a machine: hold the phone still on it and the photo takes itself, then every lift you have done there is listed with the goal to beat',
     'Body-map figures light up the muscles you trained, and the home screen queues the groups you have left longest',
     'Insights: a seven-day muscle map, and lifts that have gone three weeks without a new record',
+    'Wrapped: from the last day of December the year plays back as a full-screen story, with the days you showed up, everything you lifted added together, your number one exercise and your biggest jump',
     'Each new device needs the owner to approve it from an emailed link before it can log in',
     'Postgres migrations run on start; backup and restore are one script each',
     'Built for bad gym signal: a half-filled set survives a failed refresh, and saving again after a lost reply keeps one set, not two',
   ],
   stack: ['FastAPI', 'SQLModel', 'PostgreSQL', 'React', 'TypeScript', 'Vite', 'TanStack Query', 'Docker', 'Tailscale'],
-  facts: [['In use since', 'Oct 2026'], ['Runs on', 'a home server'], ['Commits', '60']],
+  facts: [['In use since', 'Oct 2026'], ['Runs on', 'a home server'], ['Commits', '64']],
   links: [{ label: 'Source', href: 'https://github.com/coopermay/fitness-tracker' }],
   media: {
     kind: 'phones',
@@ -29,5 +30,5 @@ SITE.project({
       ['assets/lift/p-map.jpg', 'Insights screen: front and back body figures shaded by sets in the last seven days, with a table per muscle group'],
     ],
   },
-  log: { first: '2026-09-30', last: '2026-12-28', commits: 60 },
+  log: { first: '2026-09-30', last: '2026-12-31', commits: 64 },
 });

@@ -20,7 +20,7 @@ SITE.project({
   ],
   stack: ['Swift', 'AppKit', 'Python', 'SVG'],
   facts: [['Cities', '19'], ['Height', '30 points'], ['Moving things', '13 kinds']],
-  links: [], // not published anywhere yet
+  links: [], // the repo is private, so no Source link
   media: {
     kind: 'wide',
     shots: [
@@ -31,5 +31,5 @@ SITE.project({
       ['assets/touchbar/shapes.jpg', 'The eight shape patterns: triangles, beads on strings, cubes, curls, polygons, twisted ribbons, hexagons and chevrons, all in rainbow colours'],
     ],
   },
-  log: { first: '2026-12-24', last: '2026-12-24', commits: 0 }, // not in git; the flight log shows a dash
+  log: { first: '2026-12-24', last: '2026-12-31', commits: 1 }, // put in git whole on 31 Dec 2026, so the count starts there
 });

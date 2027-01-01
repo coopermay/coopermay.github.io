@@ -13,10 +13,11 @@ SITE.project({
   points: [
     'Three places to fish (a lake, a beach and a jungle river), each with its own eight fish. One you have not caught yet is only a shadow',
     'Hands are found on the Mac itself by MediaPipe models running in ONNX Runtime, on Intel and Apple silicon with macOS 14 or later. Your video never leaves your Mac',
+    'The lake\'s heron gives new players a lesson. A camera check before the first game looks at the light, your hands and your distance, and asks which hand holds the rod, so left-handed players are covered',
     'A full day passes in 20 minutes, with weather, and the fishing changes a little with both',
     'Every sound is computed sample by sample, from the splash to the birds. There are no audio files',
     'Herons, turtles, monkeys, otters and a caiman move on bones, and keep out of your water',
-    'Tested by replaying recorded hands, and by a picture tester that photographs every place. A 21-page wiki explains how it all works',
+    'Tested by replaying recorded hands, and by a picture tester that photographs every place. A 32-page wiki explains how it all works',
   ],
   stack: ['Swift', 'SceneKit', 'SwiftUI', 'AVFoundation', 'ONNX Runtime', 'MediaPipe models'],
   facts: [['Places', '3'], ['Fish', '24'], ['Controller', 'your hands']],
@@ -31,5 +32,5 @@ SITE.project({
       ['assets/hand/map.jpg', 'The map, unrolled by hand: the Lake with 8 of 8 fish, the Beach with 8 of 8 and the Jungle with 7 of 8'],
     ],
   },
-  log: { first: '2026-12-27', last: '2026-12-29', commits: 104 },
+  log: { first: '2026-12-27', last: '2027-01-01', commits: 127 },
 });
