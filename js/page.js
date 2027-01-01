@@ -11,12 +11,13 @@
   $('foot').textContent = `© ${new Date().getFullYear()} ${me.name}. Built with Claude Code.`;
 
   // --- a project's tile: its first picture (or first three phone screens) on its own colour.
-  // The pictures are the small copies; a project's `clip`, or a video as its first shot, plays in place of the first picture.
+  // The pictures are the small copies; a project's `clip` plays where the tile's video is, or in place of the first picture if it has none.
   // `first` marks the tiles at the top of the page: their pictures are fetched straight away, the rest only when scrolled near.
   const tile = (p, first) => {
     const load = first ? 'fetchpriority="high"' : 'loading="lazy"';
-    const pics = p.media.shots.slice(0, p.tall ? 3 : 1).map((s, i) => {
-      const film = i === 0 && (p.clip || (isVideo(s[0]) && s[0]));
+    const shown = p.media.shots.slice(0, p.tall ? 3 : 1), at = Math.max(0, shown.findIndex((s) => isVideo(s[0])));
+    const pics = shown.map((s, i) => {
+      const film = i === at && (p.clip || (isVideo(s[0]) && s[0]));
       return film
         ? `<video muted loop playsinline preload="none" poster="${small(still(s))}" src="${film}"></video>`
         : `<img src="${small(still(s))}" alt="${esc(s[1])}" decoding="async" ${load}>`;

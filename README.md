@@ -185,9 +185,9 @@ Keep it under about 20 MB. GitHub refuses any file over 100 MB.
 clip: 'assets/netquest/clip.mp4',
 ```
 
-A clip is a short, silent video. On the front page it plays in place of the project's first picture: by itself for the big project at the top, and while the mouse is over any other project. Make it:
+A clip is a short, silent video. On the front page it plays in place of the project's first picture (or, if one of the pictures the tile shows is a video, in that video's place): by itself for the big project at the top, and while the mouse is over any other project. Make it:
 
-- **the same shape as the project's first picture**, so nothing jumps when it starts
+- **the same shape as the picture it takes the place of**, so nothing jumps when it starts
 - **short and small**: 8 to 12 seconds, about 960 px wide, under 2 MB (`check.js` notes anything over 3 MB)
 - an `.mp4` (H.264), which every browser plays
 

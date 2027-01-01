@@ -24,9 +24,10 @@ SITE.project({
     kind: 'phones',
     shots: [
       ['assets/goalfish/p-menu.jpg', 'The menu: the Goalfish logo over an orange and lavender pitch, a goldfish marked You facing a teal fish, and Store and Play buttons'],
-      ['assets/goalfish/p-match.jpg', 'A match at 0 to 0 with 59 seconds left: the teal bot fish and the goldfish both in the air, chasing the ball towards the left goal'],
+      ['assets/goalfish/play.mp4', 'Screen recording of nine seconds of a match: an aim line appears behind the orange fish, it launches and knocks the starfish ball into the right-hand goal, GOAL! flashes, and after the kickoff it scores again to lead 2 to 0', 'assets/goalfish/play-poster.jpg'],
       ['assets/goalfish/p-store.jpg', 'The store: six fish from Goldie to Fish stick and six balls from Soccer to Starfish, each with a price in coins'],
     ],
   },
+  clip: 'assets/goalfish/clip.mp4',
   log: { first: '2026-12-26', last: '2026-12-31', commits: 1 }, // put in git whole on 31 Dec 2026, so the count starts there
 });
