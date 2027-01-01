@@ -8,7 +8,7 @@ SITE.me = {
   // The big links in the footer. Add or remove lines; a mailto: link works too.
   links: [
     { label: 'GitHub', href: 'https://github.com/coopermay' },
-    // { label: 'Email', href: 'mailto:you@example.com' },
+    { label: 'Email', href: 'mailto:cooper@may.lc' },
     // { label: 'LinkedIn', href: 'https://www.linkedin.com/in/...' },
   ],
 };
