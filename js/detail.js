@@ -14,7 +14,7 @@ SITE.detail = (() => {
     return `<article>
       <button class="d-close" aria-label="Close">Close</button>
       <header class="d-head">
-        <p class="d-kind">${esc(p.kind)} · ${p.year} · ${esc(p.status)}</p>
+        <p class="d-kind">${esc(p.kind)} <span>${p.year}</span> <span>${esc(p.status)}</span></p>
         <h2>${esc(p.name)}</h2>
         <p class="d-tag">${esc(p.tagline)}</p>
         ${p.links.length ? `<p class="d-links">${p.links.map((l, n) => link(l, n ? 'btn ghost' : 'btn')).join('')}</p>` : ''}

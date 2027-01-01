@@ -115,6 +115,7 @@ dialog article { padding: 0 clamp(20px, 4vw, 44px) 56px; }
 .d-close:hover { border-color: var(--ink); }
 .d-head { padding: clamp(40px, 6vw, 64px) 0 28px; }
 .d-kind { font-size: var(--s1); color: var(--mute); }
+.meta span, .d-kind span { margin-left: .7em; } /* kind, year and status are set apart by space, not dots */
 .d-head h2 { font-size: clamp(2.2rem, 5.4vw, 3.6rem); font-weight: 700; letter-spacing: -.03em; line-height: 1; margin: 10px 0 12px; }
 .d-tag { font-size: var(--s3); color: var(--mute); }
 .d-head .d-links { margin-top: 20px; }

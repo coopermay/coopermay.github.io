@@ -34,6 +34,6 @@ SITE.project({
       ['assets/vector/find-route.jpg', 'Flight finder: London to New York lists four flights in the air with their landing times, soonest first'],
     ],
   },
-  clip: 'assets/vector/clip.mp4',
+  clip: 'assets/vector/orbit.mp4',
   log: { first: '2026-12-12', last: '2026-12-31', commits: 21 },
 });

@@ -23,7 +23,7 @@
     });
     return `<a class="tile${p.tall ? ' tall' : ''}" href="#${p.id}" tabindex="-1" aria-hidden="true"><span>${pics.join('')}</span></a>`;
   };
-  const meta = (p) => `${esc(p.kind)} · ${p.year} · ${esc(p.status)}`;
+  const meta = (p) => `${esc(p.kind)} <span>${p.year}</span> <span>${esc(p.status)}</span>`;
 
   // --- the projects. The first one that passes the filter is shown big; the rest go in the grid.
   const groups = [['All', () => true], ['Games', (p) => p.game], ['Apps', (p) => !p.game]];
