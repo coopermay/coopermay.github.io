@@ -1,4 +1,0 @@
-/* The key under the board that says what each status means. */
-.legend { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 16px; font-size: 14px; color: var(--muted); }
-.legend li { display: flex; align-items: center; gap: 7px; }
-.legend b { color: var(--ink); font: 700 12px var(--mono); letter-spacing: .08em; }

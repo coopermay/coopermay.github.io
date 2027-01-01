@@ -2,10 +2,8 @@
 SITE.project({
   id: 'zoo',
   name: 'Petting Zoo After Dark',
-  short: 'Petting Zoo',
   date: '2026-12-23',
-  status: 'LIVE',
-  alt: 'ON ROBLOX',
+  status: 'Live',
   kind: 'Roblox game',
   accent: '#e0314b',
   tagline: 'Feed the animals. Keep it quiet. Do not let Billy see you.',

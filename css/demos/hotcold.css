@@ -1,0 +1,21 @@
+/* The playable hot-and-cold game in Terminal Treasure Hunter's write-up (js/demos/hotcold.js). The box around it is .demo in css/site.css. */
+.demo-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; background: #1a1c20; font: 500 12.5px var(--mono); color: #8d8f96; }
+.demo-bar i { width: 11px; height: 11px; border-radius: 50%; background: #3a3d44; }
+.demo-bar span { margin-left: 8px; }
+.demo-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 18px; background: #0b0c0e; }
+.demo-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; max-width: 440px; }
+.demo-grid button { aspect-ratio: 1; padding: 0; border: 0; border-radius: 4px; background: #1d2025; color: #0b0c0e; font: 700 clamp(11px, 1.5vw, 17px)/1 var(--mono); transition: background .15s, transform .1s; }
+.demo-grid button:not(:disabled):hover { background: #343841; transform: scale(1.08); }
+.demo-grid button:disabled { cursor: default; }
+.demo-grid .l0 { background: #2446c8; } .demo-grid .l1 { background: #2f78dc; } .demo-grid .l2 { background: #3aa9c4; }
+.demo-grid .l3 { background: #a3a05c; } .demo-grid .l4 { background: #e3a52a; } .demo-grid .l5 { background: #ef6a28; } .demo-grid .l6 { background: #e3261c; }
+.demo-grid .bomb { background: #2a1416; color: #ff5d52; }
+.demo-grid .hit { background: #ff5d52; color: #0b0c0e; }
+.demo-grid .win { background: var(--accent); color: #0b0c0e; }
+.demo-title { font-size: var(--s4); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+.demo-side p + p { margin-top: 12px; color: var(--soft); max-width: 34em; }
+.demo-side .demo-out { min-height: 3.2em; margin-top: 20px; font: 700 15px/1.5 var(--mono); color: #7cf0a4; }
+.thermo { height: 12px; margin-top: 6px; border-radius: 6px; background: #1d2025; overflow: hidden; max-width: 340px; }
+.thermo i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #2446c8, #3aa9c4, #e3a52a, #e3261c); background-size: 340px 100%; transition: width .25s; }
+.demo-new { margin-top: 20px; padding: 9px 15px; border: 1px solid var(--line); border-radius: var(--r); background: none; font-weight: 600; }
+.demo-new:hover { border-color: var(--ink); }

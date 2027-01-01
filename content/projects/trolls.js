@@ -3,8 +3,7 @@ SITE.project({
   id: 'trolls',
   name: 'Couch Trolls',
   date: '2026-12-23',
-  status: 'BOARDING',
-  alt: 'PLAY NOW',
+  status: 'Open to play',
   kind: 'Party game',
   accent: '#5aa820',
   tagline: 'The TV shows the game. Everyone plays on their phone.',
@@ -38,5 +37,6 @@ SITE.project({
       ['assets/trolls/phone-how.jpg', 'A phone during the how-to-play: Look at the TV, with buttons to skip it or see it again'],
     ],
   },
+  clip: 'assets/trolls/clip.mp4',
   log: { first: '2026-12-23', last: '2026-12-31', commits: 25 },
 });

@@ -1,49 +1,56 @@
-# Departures
+# may.lc
 
-A portfolio site that looks like an airport. Every project is a flight on the departures board, with its own gate and boarding pass further down the page.
+Cooper May's portfolio: one dark page with every project on it, each with pictures, a write-up and links.
 
-Live at https://may.lc/ (the address may.lc is set by the `CNAME` file; https://coopermay.github.io/ forwards to it)
+Live at https://may.lc/ (the address is set by the `CNAME` file; https://coopermay.github.io/ forwards to it)
 
-It is plain HTML, CSS and JavaScript. There is nothing to install and nothing to build: you edit a file, save it, and reload the page.
+It is plain HTML, CSS and JavaScript. There is nothing to install: you edit a file, save it, and reload the page. The one command you sometimes run is `node small.js`, after adding a picture.
 
-This guide is written so you can change anything without help. Find what you want to do in the list below and follow the steps.
+This guide is written so you can change anything without help. Find what you want to do below and follow the steps.
 
 **Contents**
 
 1. [How the site is put together](#1-how-the-site-is-put-together)
 2. [The three things you do every time: preview, check, publish](#2-the-three-things-you-do-every-time)
 3. [Changing the words and the projects](#3-changing-the-words-and-the-projects)
-4. [Changing the look](#4-changing-the-look)
-5. [Changing how the board behaves](#5-changing-how-the-board-behaves)
-6. [Bigger changes](#6-bigger-changes)
+4. [Pictures, videos and clips](#4-pictures-videos-and-clips)
+5. [Changing the look](#5-changing-the-look)
+6. [Why it is fast, and how to keep it fast](#6-why-it-is-fast-and-how-to-keep-it-fast)
 7. [Every file, and what it is for](#7-every-file-and-what-it-is-for)
 8. [When something goes wrong](#8-when-something-goes-wrong)
+9. [The old Departures site](#9-the-old-departures-site)
 
 ---
 
 ## 1. How the site is put together
 
-There are four folders. Each one answers a different question.
-
 | Folder | Question it answers | You edit it when |
 |---|---|---|
-| `content/` | **What does the site say?** | You change words, add a project, reorder the board |
+| `content/` | **What does the site say?** | You change words or add a project |
 | `css/` | **What does it look like?** | You change a colour, a font, a size, spacing |
 | `js/` | **How does it work?** | You change how something behaves |
-| `assets/` | The pictures | You add or replace a screenshot |
+| `assets/` | The pictures and videos | You add or replace one |
 
-Plus three files at the top level:
+Plus four files at the top level:
 
-- `index.html` is the skeleton of the page, and the list of every CSS and JS file to load.
-- `check.js` looks for mistakes in your content before you publish.
+- `index.html` is the skeleton of the page, and the list of files to load. **The order of the project lines in it is the order the projects show.**
+- `small.js` makes the small copies of pictures that the front page shows.
+- `check.js` looks for mistakes before you publish.
 - `README.md` is this guide.
 
-Two rules hold everywhere, and they are what make the site easy to change:
+Two rules hold everywhere:
 
-1. **One file, one job.** The board's looks are in `css/board.css` and nowhere else. The board's behaviour is in `js/board.js` and nowhere else. If you want to change the footer, you open the file with "info" in its name. Each file starts with a comment that says what it does.
-2. **Words about you never live in the code.** Everything about you and your projects is in `content/`. You can rewrite the whole site's content without opening `css/` or `js/`.
+1. **Words about you never live in the code.** Everything about you and your projects is in `content/`. You can rewrite the whole site's content without opening `css/` or `js/`.
+2. **One file, one job.** The front page is `js/page.js`, a project's write-up is `js/detail.js`, what moves is `js/motion.js`, and every look is in `css/site.css`.
 
-Most changes you will ever make are in `content/`. Start there.
+What a visitor sees, top to bottom:
+
+- Your name, one line about you, and your links.
+- **Projects.** The first project is big, the next two are medium, the rest are small. `All / Games / Apps` filters them.
+- **Commits per project**, one bar each.
+- Your links again, and the small print.
+
+Clicking a project opens its **write-up** in a panel from the right. The address becomes `may.lc/#lift`, so you can send someone straight to a project. Esc or a click outside closes it; the left and right arrow keys step to the previous and next project.
 
 ---
 
@@ -57,11 +64,9 @@ Open Terminal, go to the site's folder, and run:
 python3 -m http.server 8642
 ```
 
-Then open http://localhost:8642 in your browser. Leave Terminal open while you work. After you save a file, reload the page to see the change. Press Control-C in Terminal to stop.
+Then open http://localhost:8642 in your browser. Leave Terminal open while you work. After you save a file, reload the page. Press Control-C in Terminal to stop.
 
-If a change does not show up, your browser is showing a saved copy. Hard-reload with Command-Shift-R.
-
-Double-clicking `index.html` also opens the site, with no Terminal needed.
+(Opening `index.html` by double-clicking it also works, but the preview is closer to the real site.)
 
 ### Check it
 
@@ -69,19 +74,9 @@ Double-clicking `index.html` also opens the site, with no Terminal needed.
 node check.js
 ```
 
-It prints `ok: 12 projects, 51 images, 2 videos, 2 held gates` when everything is fine. Otherwise it prints one line per problem, saying which file to open and what is wrong:
-
-```
-FIX: content/projects/tth.js: status "FLYING" is not one of LIVE, IN SERVICE, BOARDING, LANDED
-```
-
-Lines that start with `note:` are not mistakes, only things you may have forgotten (for example a project file that is not on the board).
-
-Run this every time before you publish. It catches missing commas, misspelt file names, pictures that do not exist, names too long for the board, and letters the board cannot show.
+It prints `ok: 12 projects, ...` or a list of lines starting with `FIX:`, each naming the file and what is wrong. Lines starting with `note:` are worth reading but do not stop you.
 
 ### Publish it
-
-The site is the GitHub repository `coopermay/coopermay.github.io`. Whatever is on its `main` branch is what the world sees.
 
 ```bash
 git add -A
@@ -92,49 +87,14 @@ git commit -m "Say what you changed"
 ```
 
 ```bash
-git push
+git push origin main
 ```
 
 The live site updates about a minute later. If you still see the old version, hard-reload (Command-Shift-R): browsers keep the old files for about ten minutes.
 
-To work on another computer, or in a folder that is easier to find, get your own copy first:
-
-```bash
-git clone https://github.com/coopermay/coopermay.github.io.git
-```
-
-### Undo a mistake
-
-Before you have committed, this puts every changed file back to how it was at the last commit:
-
-```bash
-git checkout .
-```
-
-After you have published something you regret, this publishes a new change that reverses the last one:
-
-```bash
-git revert --no-edit HEAD
-```
-
-```bash
-git push
-```
-
 ---
 
 ## 3. Changing the words and the projects
-
-### A note on editing these files
-
-The content files are JavaScript, but you only need four rules:
-
-- Text goes inside quotes: `'like this'`.
-- If the text itself contains an apostrophe, put a backslash before it: `'Billy\'s senses'`.
-- Every line in a list ends with a comma.
-- Anything after `//` on a line is a note for you. The site ignores it.
-
-If you break one of these, `node check.js` tells you the file and the line.
 
 ### Change the words about me
 
@@ -142,497 +102,198 @@ Open `content/me.js`.
 
 | Field | Where it shows |
 |---|---|
-| `name` | Top bar, the big sign, the copyright line |
-| `airport` | Three capital letters. Top left, and "From" on every boarding pass |
-| `line` | The sentence on the right of the big Departures sign |
-| `about` | A paragraph in the footer. Optional: leave it as `''` for none |
-| `links` | The big links in the footer |
+| `name` | The big name at the top, and the copyright line |
+| `line` | The sentence under your name. Use `''` for none |
+| `links` | Under the line, and again in the footer. A `mailto:` link is shown as the address itself |
 
-To add a footer link, add a line to `links`:
+The browser tab's title and the description search engines show are in `index.html`, near the top (`<title>` and `<meta name="description">`).
 
-```js
-{ label: 'Email', href: 'mailto:you@example.com' },
-```
+### Change a project's words
 
-Anything you put here is public.
+Open its file in `content/projects/`. Every field is explained in `content/projects/_template.js`. The ones you will change most:
 
-### Edit a project
+| Field | What it is |
+|---|---|
+| `name`, `tagline`, `body` | The title, the one line under it, and the main paragraph |
+| `status` | A word or two shown small: `Live`, `In use`, `Open to play`, `Finished`, or your own |
+| `kind` | A few words shown small, like `Browser game`. If it contains the word "game", the project is under **Games** in the filter; otherwise under **Apps** |
+| `accent` | The project's colour, like `#12b76a` |
+| `points` | The bullet points in the write-up |
+| `facts` | Pairs like `['Levels', '12']`, shown in a row |
+| `stack` | What it is built with |
+| `links` | Its buttons. The first is the solid one. Each `href` must start with `https://` or `mailto:`. Add `icon: 'apple'` for the Apple logo |
+| `log` | `commits` is the number in the commits list; `commits: 0` leaves the project out of that list |
 
-Each project is one file: `content/projects/<id>.js`. The twelve there now are `lift`, `hand`, `netquest`, `vector`, `trolls`, `tth`, `edge`, `goalfish`, `touchbar`, `ctc`, `trapmaster` and `zoo`.
+### Reorder the projects
 
-Open the file and change the words. Every field:
-
-| Field | What it is | Limits |
-|---|---|---|
-| `id` | Short lower-case word. Must be the same as the file name | No spaces |
-| `name` | The title, and the name on the board | 24 letters, or give `short` too. Board letters only (see below) |
-| `short` | Shorter name the board uses when `name` does not fit | 17 letters. Needed on phones whenever `name` is over 17 |
-| `date` | Shown on the boarding pass stub | `'2026-01-31'` |
-| `status` | The coloured remark on the board | `LIVE`, `IN SERVICE`, `BOARDING` or `LANDED` |
-| `alt` | Words the board flips the status to now and then | 10 letters. Delete the line to never flip |
-| `kind` | Small label above the title, for example `'Browser game'` | If it contains "game", the flight log counts it as a game |
-| `accent` | This project's own colour | `'#12b76a'` |
-| `tagline` | One line under the title | |
-| `body` | The main paragraph on the boarding pass | |
-| `points` | Bullet points | `[]` for none |
-| `stack` | The small rounded labels (what it is built with) | `[]` for none |
-| `facts` | The row of label and value pairs | Three fit on a row |
-| `links` | Buttons. The first is the solid one. `icon: 'apple'` puts the Apple logo in front instead of the arrow behind | `[]` for none. Must start with `https://` |
-| `media` | The pictures (see [Change a project's pictures](#change-a-projects-pictures)) | |
-| `demo` | A playable demo under the gate | Only `'hotcold'` exists |
-| `log` | First commit date, latest commit date, number of commits | Feeds the flight log. `commits: 0` shows a dash |
-
-**Board letters.** The board is made of flaps, and a flap only has capitals, digits, space and `/ : - . & !`. So `name`, `short` and `alt` cannot contain anything else (no apostrophes, commas, brackets or accents). Lower-case is fine; the board capitalises it.
-
-**You never type a flight number or a gate.** They come from the order of the board (next recipe).
-
-### Reorder the board
-
-Open `content/board.js` and change the order of the names in `order`:
-
-```js
-order: ['lift', 'netquest', 'vector', 'trolls', 'tth', 'edge', 'ctc', 'trapmaster', 'zoo'],
-```
-
-The first name is the top row and the first gate down the page. Flight numbers (CM 101, CM 102, ...), gates (A1, A2, ...) and seats follow by themselves.
-
-One thing to check after a reorder: one announcement in the same file says "gate A7", which is Edge Case's gate. If Edge Case moves, change the number.
+Open `index.html` and find the block that starts `THE PROJECTS, IN THE ORDER THEY SHOW`. Move the lines. The first is the big one, the next two are medium.
 
 ### Add a project
 
-1. **Pick an id.** A short lower-case word, for example `maze`.
-2. **Copy the template.** Copy `content/projects/_template.js` to `content/projects/maze.js`.
-3. **Fill it in.** Set `id: 'maze'` and replace the rest. Every line in the template has a note saying what it is.
-4. **Add the pictures.** Make a folder `assets/maze/` and put the screenshots in it. List them under `media` (see the next recipe).
-5. **Put it on the board.** In `content/board.js`, add `'maze'` to `order` where you want it.
-6. **Check.** Run `node check.js`.
-7. **Look.** Preview it, at full width and with the window made narrow.
-8. **Publish.**
+1. Copy `content/projects/_template.js` to `content/projects/<id>.js`, where `<id>` is a short lower-case word, for example `maze.js`.
+2. Fill it in. `id` inside the file must be the same word as the file name.
+3. Put its pictures in `assets/<id>/` (see the next section) and run `node small.js`.
+4. In `index.html`, add a line among the other projects, where you want it to show:
+   ```html
+   <script src="content/projects/maze.js"></script>
+   ```
+5. Run `node check.js`, preview, publish.
 
-You do not need to touch `index.html`, `css/` or `js/`.
+### Hide or remove a project
 
-### Change a project's pictures
+Delete its line from `index.html`. The file can stay in `content/projects/` for later (`check.js` will mention it in a `note:`).
 
-Pictures live in `assets/<id>/`. They are listed in the project's file under `media`:
+---
 
-```js
-media: {
-  kind: 'wide',
-  shots: [
-    ['assets/maze/one.jpg', 'The start of level one, with the exit in the top right'],
-    ['assets/maze/two.jpg', 'The level editor with a half-built maze'],
-  ],
-},
-```
+## 4. Pictures, videos and clips
 
-Each picture is a pair: the file, then a sentence describing it. The description is read aloud by screen readers and shown under the picture when it is opened full size. It must be longer than ten letters.
+Everything goes in `assets/<id>/`. A project lists its pictures in `media.shots`, each as `[file, description]`.
 
-`kind` chooses the layout:
-
-| `kind` | Layout | Best picture shape |
+| `media.kind` | Use it for | The front page shows |
 |---|---|---|
-| `'wide'` | One big screenshot, thumbnails under it. The first in the list is shown first | 16:9, about 1600 px wide |
-| `'phones'` | Up to three phone screens side by side | Tall phone screenshots, about 780 px wide |
-| `'square'` | One square picture or gif | Square |
+| `'wide'` | Screenshots wider than tall, about 1600 px wide | The first shot |
+| `'phones'` | Tall phone screenshots, about 780 px wide | The first three, side by side |
+| `'square'` | One square picture or gif | It |
 
-With `kind: 'wide'` you can also add a row of phone screenshots under the big picture:
+The write-up shows every shot at full size, in a row you can scroll sideways.
 
-```js
-phones: [['assets/maze/phone.jpg', 'The game on a phone, mid-level']],
-```
+### After adding or replacing a picture: `node small.js`
 
-With no pictures at all (`shots: []`), the gate shows a coloured poster with the project's name.
-
-Keep pictures small (under about 300 KB each) so the page stays fast. JPG for screenshots.
-
-### Add a video
-
-A video goes in the same list as the pictures. It has a third item: a **poster**, the picture shown until the video plays.
-
-```js
-shots: [
-  ['assets/maze/demo.mp4', 'A 30-second film of the maze being solved', 'assets/maze/poster.jpg'],
-  ['assets/maze/level.jpg', 'Level three, half solved'],
-],
-```
-
-What it does depends on the layout:
-
-| `kind` | What a video does |
-| --- | --- |
-| `'wide'` or `'square'` | Shows the poster with a round play badge. Clicking it opens the video full size, with sound and controls |
-| `'phones'` (and the `phones` row) | Plays inside the phone frame, silently, on a loop, while it is on screen. Clicking it opens it full size with controls |
-
-Three things to get right:
-
-1. **The file must be an `.mp4` in H.264.** An iPhone screen recording is usually HEVC, which Chrome and Firefox will not play. Convert it first: open it in QuickTime Player, then File, Export As, 1080p, and untick "Use HEVC". Or in Terminal: `avconvert --source in.MOV --preset Preset1280x720 --output out.mp4`.
-2. **Keep it small.** Under about 20 MB, and much less for a phone clip. The file is only fetched when a visitor reaches it, but it still has to arrive. GitHub refuses any file over 100 MB.
-3. **Make the poster a frame from the video**, the same shape as the video, so nothing jumps when it starts. Pause the video, take a screenshot, save it as a JPG.
-
-Visitors who have asked their device for less motion get the poster in the phone frame and can still click to play.
-
-### Remove or hide a project
-
-- **Hide it:** delete its name from `order` in `content/board.js`. The file stays, so you can bring it back by adding the name again.
-- **Remove it for good:** also delete `content/projects/<id>.js` and the folder `assets/<id>/`.
-
-### Change a project's status
-
-In the project's file, set `status` to `LIVE`, `IN SERVICE`, `BOARDING` or `LANDED`. The lamp colour, the board and the key under the board all follow.
-
-To change what the key says a status means, edit `content/statuses.js`.
-
-### Change the empty "held" gates
-
-In `content/board.js`:
-
-```js
-held: ['To be announced', 'To be announced'],
-```
-
-One name per held gate, 17 letters at most. Add a name to hold another gate. Use `held: []` for none.
-
-When you build the project, delete one name from `held` and add the real project (see [Add a project](#add-a-project)).
-
-### Change the scrolling announcements
-
-In `content/board.js`, edit `announcements`. One sentence per line, each in quotes, each line ending with a comma. Leave off the full stop at the end.
-
-### Change other words on the page
-
-A few fixed words are not in `content/`, because they are part of the page's furniture:
-
-| Words | File |
-|---|---|
-| The browser tab title, and the description search engines show | `index.html`, near the top |
-| "Departures" on the big sign, "all projects", "gates" | `index.html` |
-| The menu: Departures, Gates, Flight log, Information | `index.html` |
-| Section titles: "Flight log", "Scheduled", "Information" | `index.html` |
-| "The hangar is never empty..." | `index.html` |
-| "No frameworks, no build step, no trackers..." | `index.html` |
-| Board headings: Flight, Destination, Gt, Remarks | `js/board.js` |
-| "Boarding pass", From, To, Date, Seat | `js/pass.js` |
-| The four tile labels and the table headings in the flight log | `js/flightlog.js` |
-| "Gate held. Aircraft not yet built." | `js/scheduled.js` |
-| The words in the mini-game | `js/demos/hotcold.js` |
-
-If you cannot find some words, search every file for them:
+The front page never shows the full-size pictures. It shows small copies, which `small.js` makes into a `small/` folder beside them (`assets/lift/p-today.jpg` becomes `assets/lift/small/p-today.jpg`). Run it whenever you add or replace a picture:
 
 ```bash
-grep -rn "words you are looking for" index.html content js
+node small.js
 ```
 
----
+`check.js` tells you if you forgot. Commit the `small/` folders along with the pictures.
 
-## 4. Changing the look
+If you **replace** a picture, give the new file a **new name** (and change the name in the project file). Browsers keep an old file for ten minutes, so a new name is the only way everyone sees the new picture at once.
 
-### Change the colours
+### A video in the write-up
 
-Open `css/tokens.css`. Every colour the site is themed with is named there, with a note saying where it is used. Change the value and the whole site follows.
+A video is a shot with three parts: the file, a description, and a poster picture (what shows before it plays):
 
-The two that matter most:
-
-| Name | What it colours |
-|---|---|
-| `--sign` | Every sign: the top bar, the big Departures sign, section signs, gate squares, the footer |
-| `--glow` | The bright colour on dark surfaces: flight numbers on the board, the big numbers in the flight log, button text |
-
-They are both sky blue (`#9bdcff`) now. To recolour the site, change both to your new colour.
-
-If your new sign colour is dark, also change `--on-sign` (the text on signs) to a light colour such as `#ffffff`, or the signs will be unreadable.
-
-Then make two matching changes in `index.html`, near the top, so the phone browser bar and the tab icon match:
-
-1. `<meta name="theme-color" content="#9bdcff">`: put your colour here.
-2. In the line starting `<link rel="icon"`, find `fill='%239bdcff'` and put your colour after the `%23`. (`%23` is how a `#` is written there. Keep it.)
-
-Other colours:
-
-| To change | Where |
-|---|---|
-| Page background, text colour, boarding pass background | `--paper`, `--ink`, `--card` in `css/tokens.css` |
-| One project's colour | `accent` in that project's file |
-| A status's lamp colour | `--live`, `--service`, `--boarding`, `--landed`, `--scheduled` in `css/tokens.css` |
-| The colour of the scrolling announcements | `--boarding` (shared with the BOARDING status). To separate them, edit `color` in `css/ticker.css` |
-| The board's black and the flap letters | `--board`, `--flap` in `css/tokens.css` |
-| Small one-off greys (table lines, the flap's own shading) | Written directly in the file for that part |
-| The mini-game's colours | `css/demo-hotcold.css` |
-
-### Change the fonts
-
-In `css/tokens.css`:
-
-- `--sans` is used for everything you read.
-- `--mono` is used for the board, labels and small capitals.
-
-Each is a list: the browser uses the first font in the list that the visitor's computer has. The site loads no fonts from the internet, which is why it is fast. Using a font that is not already on most computers means adding the font file to the site, which is a bigger job than this guide covers.
-
-### Change a size, a gap, a border or a corner
-
-Open the CSS file for that part of the page:
-
-| Part of the page | File |
-|---|---|
-| Top bar | `css/topsign.css` |
-| Big Departures sign | `css/hero.css` |
-| The board | `css/board.css` |
-| Scrolling announcements | `css/ticker.css` |
-| Key under the board | `css/legend.css` |
-| Small section signs | `css/signs.css` |
-| A project's title block and layout | `css/gates.css` |
-| Screenshots, thumbnails, phone frames | `css/media.css` |
-| Boarding pass | `css/pass.css` |
-| Flight log | `css/flightlog.css` |
-| Scheduled cards | `css/scheduled.css` |
-| Footer | `css/info.css` |
-| Full-size picture | `css/lightbox.css` |
-| Slide-in when scrolling | `css/reveal.css` |
-| The box around a playable demo | `css/demo.css` |
-| The mini-game inside it | `css/demo-hotcold.css` |
-| Things used everywhere (page width, focus outline) | `css/base.css` |
-
-**How to find the exact line.** In your browser, right-click the thing you want to change and choose Inspect. The panel that opens shows the rule that styles it and the file it came from, for example `pass.css:14`. You can change values right there to try them out (nothing is saved), then copy the one you like into the file.
-
-**Phones and tablets.** At the bottom of most CSS files are one or two blocks like this:
-
-```css
-@media (max-width: 600px) {
-  .pass-body { padding: 20px 18px; }
-}
+```js
+['assets/hand/demo.mp4', 'A 44-second film of Hand Fishing: ...', 'assets/hand/poster.jpg'],
 ```
 
-That means "on screens 600 px wide or narrower, use this instead". 900 px and below is tablets and small windows; 600 px and below is phones. If you change a size, check whether the same thing is also set in one of these blocks, and look at the page with the window made narrow.
+Keep it under about 20 MB. GitHub refuses any file over 100 MB.
 
-**Common requests:**
+### A clip on the front page
 
-| I want to | Change |
-|---|---|
-| Make the page wider or narrower | `.wrap` in `css/base.css` (`1240px`) |
-| Change the space between projects | `padding` on `.gate` in `css/gates.css` |
-| Make the corners squarer or rounder | `border-radius` in the file for that part |
-| Make outlines thinner | `3px solid` in the file for that part |
-| Turn off the slide-in animation | Delete the `css/reveal.css` line from `index.html` |
-| Stop the pictures from sticking while you scroll | `position: sticky` on `.media` in `css/media.css` |
+```js
+clip: 'assets/netquest/clip.mp4',
+```
 
----
+A clip is a short, silent video. On the front page it plays in place of the project's first picture: by itself for the big project at the top, and while the mouse is over any other project. Make it:
 
-## 5. Changing how the board behaves
+- **the same shape as the project's first picture**, so nothing jumps when it starts
+- **short and small**: 8 to 12 seconds, about 960 px wide, under 2 MB (`check.js` notes anything over 3 MB)
+- an `.mp4` (H.264), which every browser plays
 
-### The simple switches
+A project without a clip steps through its pictures while the mouse is over it. Nothing plays by itself for a visitor whose device is set to reduce motion or save data, and phones have no mouse, so there only the top project's clip plays.
 
-`content/settings.js`:
+### A playable demo
 
-| Setting | What it does |
-|---|---|
-| `flightPrefix` | The letters in flight numbers (`CM` gives CM 101) |
-| `firstFlight` | The first flight number |
-| `gateLetter` | The letter in gate names (`A` gives A1) |
-| `remarkFlipSeconds` | How often one row flips its remark to its `alt` words |
-| `tickerSpeed` | Seconds per letter for the announcements. Bigger is slower |
-
-The flight number has six flaps on the board, so prefix plus space plus number must be six characters or fewer. `check.js` tells you if it is not.
-
-### Finer control
-
-These are numbers at the top of the file that does the job, each with a note beside it:
-
-| To change | File | Name |
-|---|---|---|
-| How fast a flap turns | `js/flap.js` | `STEP_MS`, `FLIP_MS` |
-| How many letters a flap spins through | `js/flap.js` | `MAX_FLIPS` |
-| The biggest and smallest a flap can be | `js/board.js` | `MAX_CELL`, `MIN_CELL` |
-| How many letters of a name fit | `js/board.js` | `DEST_WIDE`, `DEST_NARROW` |
-| When the board switches to its phone layout | `js/board.js` | `WIDE_FROM` |
-| The columns and their headings | `js/board.js` | `WIDE_COLS`, `NARROW_COLS` |
-| The pitch and volume of the click | `js/sound.js` | `PITCH`, `VOLUME` |
+`demo: 'hotcold'` puts a playable demo at the end of a project's write-up. A demo is two files with the same name: `js/demos/hotcold.js` and `css/demos/hotcold.css`. They are fetched only when that project is opened. To write another, copy those two and keep the first line's shape: `SITE.demos.<name> = (el) => { ... }`, where `el` is the box to draw in.
 
 ---
 
-## 6. Bigger changes
+## 5. Changing the look
 
-### Remove a whole section
+Every look is in `css/site.css`. The top of it is the part you will want:
 
-Say you no longer want the flight log. Three deletions, all in `index.html`:
-
-1. The block from `<section class="log" id="log"` to its closing `</section>`.
-2. The line `<script src="js/flightlog.js"></script>`.
-3. The line `<link rel="stylesheet" href="css/flightlog.css">`.
-
-Also delete its menu link (`<a href="#log">Flight log</a>`) near the top. You can then delete the two files, or leave them; `check.js` will only note that they are unused.
-
-Always remove the HTML block and the script line together. A script whose block is gone stops the scripts after it.
-
-The same steps remove:
-
-- the scheduled section: the `<section class="sched"` block, `js/scheduled.js`, `css/scheduled.css`. Also set `held: []` in `content/board.js`, or the board will still list the held gates.
-- the announcements: the `<div class="ticker"` line, `js/ticker.js`, `css/ticker.css`.
-- the key under the board: the `<ul class="legend"` line, `js/legend.js`, `css/legend.css`.
-
-The parts depend on each other only in these ways, so nothing else breaks:
-
-- Everything needs `js/core.js`, the `content/` files, `js/load-projects.js` and `js/flights.js`.
-- `js/board.js` needs `js/flap.js`, which needs `js/sound.js`.
-- `js/gates.js` needs `js/media.js` and `js/pass.js`.
-
-### Add a new status
-
-Say you want `DELAYED`.
-
-1. `content/statuses.js`: add a line `'DELAYED': 'what it means',`. Ten letters at most, board letters only.
-2. `css/tokens.css`: add a colour, `--delayed: #ff5d52;`.
-3. `css/status.css`: add `.s-delayed { --c: var(--delayed); }`. The class is `.s-` plus the name in lower case, with spaces turned into dashes.
-4. Use it: `status: 'DELAYED'` in a project's file.
-
-`check.js` tells you if you forgot step 3.
-
-### Add a playable demo
-
-A demo is a small interactive thing under one project's gate. The one that exists, `hotcold`, is the pattern to copy.
-
-1. Create `js/demos/yourdemo.js`:
-
-   ```js
-   // What this demo is.
-   SITE.demos.yourdemo = (el) => {
-     // `el` is an empty box under the gate. Fill it and make it work.
-     el.innerHTML = '<button type="button">Press me</button>';
-     el.querySelector('button').addEventListener('click', () => alert('Pressed'));
-   };
-   ```
-
-2. Create `css/demo-yourdemo.css` for its looks. The dark box around it is already drawn by `css/demo.css`.
-3. In `index.html`, add `<script src="js/demos/yourdemo.js"></script>` on the line above `js/gates.js`, and `<link rel="stylesheet" href="css/demo-yourdemo.css">` after the other CSS lines.
-4. In the project's file, add `demo: 'yourdemo',`.
-
-### Add a whole new section
-
-1. `index.html`: add a `<section class="yours" id="yours">` where you want it, with an empty element for the script to fill, and a menu link if you want one.
-2. `css/yours.css`: its looks. Add a `<link>` line for it in `index.html`.
-3. `js/yours.js`: fills it in. Add a `<script>` line for it in `index.html`, before `js/reveal.js`.
-
-Copy `js/scheduled.js` as a starting point. It is the smallest one: six lines that read a list and write some HTML.
-
-What a script can read:
-
-| Name | What it holds |
+| Name | What it is |
 |---|---|
-| `SITE.me` | `content/me.js` |
-| `SITE.flights` | The projects on the board, in order. Each has every field from its file, plus `flight`, `gate` and `seat` |
-| `SITE.held` | The held gates, each with `name`, `flight`, `gate` |
-| `SITE.board.announcements` | The announcement sentences |
-| `SITE.statuses` | Status names and meanings |
-| `SITE.settings` | `content/settings.js` |
-| `SITE.util` | Small helpers: `$` (find by id), `esc` (make text safe for HTML), `fmt` (format a date), `statusClass`, `ext` |
+| `--bg` | The page colour. It also appears twice in `index.html` (the note there says where) |
+| `--tile` | What is behind pictures, mixed with the project's colour |
+| `--line` | Thin rules |
+| `--ink`, `--soft`, `--mute` | Text: main, bullet points, secondary |
+| `--r` | The one corner size |
+| `--sans`, `--mono` | The fonts |
+| `--s1` to `--s5` | The five text sizes, small to huge. Nothing uses any other size |
+| `--fast` | How long anything takes to respond to the mouse, and the panel to open |
 
-Always wrap text from `content/` in `esc(...)` when you put it into HTML, as the existing files do.
+The rest of the file is in the order of the page, each part under a heading comment: the basics, the top, section headings, tiles, buttons, commits, footer, the write-up, narrower screens.
+
+The design has a few rules that keep it from looking generic. If you change it, keep them or break them on purpose:
+
+- The page has no colour of its own. Colour belongs to projects.
+- No gradients, glows, shadows or blur. One corner size.
+- Things are grouped with space and thin rules, not boxes.
+- One solid button per project; everything else is outlined or an underlined link.
+
+---
+
+## 6. Why it is fast, and how to keep it fast
+
+- **Small pictures on the front page.** About 1 MB in all, where the full-size ones would be about 3.6 MB. Only the pictures at the top are fetched at once; the rest wait until you scroll near them.
+- **Everything is named in `index.html`.** The browser sees every file it needs in one look and fetches them together. No file loads another file.
+- **A write-up costs nothing to open.** Its words are already in memory, so the panel opens in the same instant as the click. Pointing at a project fetches its first full-size picture, so that is ready too.
+- **Videos wait.** A clip is not fetched until it is about to play, and the top one starts only after the page has finished loading.
+- **No fonts to download, no libraries, no trackers.** The page, its style, its scripts and all the words are about 60 KB together, before compression.
+
+To keep it that way: run `node small.js` after adding pictures, keep clips short, and do not add a web font or a library without a reason worth a slower page.
 
 ---
 
 ## 7. Every file, and what it is for
 
 ```
-index.html              the page's skeleton, and the list of every css and js file
-
-content/                WHAT THE SITE SAYS
-  me.js                 your name, airport code, one-liner, about paragraph, footer links
-  board.js              the order of the projects, the held gates, the announcements
-  statuses.js           the statuses and what the key says each means
-  settings.js           flight prefix, gate letter, timings
-  projects/
-    _template.js        a blank project to copy (never shown)
-    lift.js             one file per project
-    netquest.js
-    vector.js
-    trolls.js
-    tth.js
-    edge.js
-    ctc.js
-    trapmaster.js
-    zoo.js
-
-css/                    WHAT IT LOOKS LIKE
-  tokens.css            every colour and font, by name
-  base.css              page-wide basics: resets, page width, focus outline
-  status.css            the status lamp and which colour each status gets
-  signs.css             the small section signs
-  topsign.css           the top bar
-  hero.css              the big Departures sign
-  board.css             the departures board
-  ticker.css            the scrolling announcements
-  legend.css            the key under the board
-  gates.css             a project's section: title block and two-column layout
-  media.css             screenshots, thumbnails, phone frames
-  pass.css              the boarding pass
-  reveal.css            the slide-in when a section scrolls into view
-  flightlog.css         the flight log
-  scheduled.css         the held-gate cards
-  info.css              the footer
-  lightbox.css          the full-size picture
-  demo.css              the box around a playable demo
-  demo-hotcold.css      the mini-game
-
-js/                     HOW IT WORKS
-  core.js               creates SITE, the one shared object, and the small helpers
-  load-projects.js      loads content/projects/<id>.js for every id on the board
-  flights.js            numbers the flights and gates from the board order
-  topsign.js            top bar: name, clock, the plane that tracks scrolling
-  hero.js               big sign: name, one-liner, gate range
-  sound.js              the Sound button and the click
-  flap.js               the split-flap effect for one cell
-  board.js              the board: columns, rows, sizing, remark flipping
-  ticker.js             the scrolling announcements
-  legend.js             the key under the board
-  media.js              a gate's pictures, and thumbnail swapping
-  pass.js               the boarding pass and its barcode
-  gates.js              one section per project, built from media.js and pass.js
-  lightbox.js           opening a picture full size
-  flightlog.js          the tiles and the commits table
-  scheduled.js          the held-gate cards
-  info.js               the footer
-  reveal.js             marks sections as they scroll into view
-  demos/
-    hotcold.js          the mini-game
-
-assets/<id>/            each project's pictures
+index.html              the page's skeleton; lists every file, and the projects in the order they show
 check.js                node check.js: finds mistakes before you publish
+small.js                node small.js: makes the small copies of pictures
+CNAME                   the site's address, may.lc. Do not delete
+README.md               this guide
+
+content/
+  me.js                 your name, the line under it, your links
+  projects/
+    _template.js        a blank project to copy, with every field explained
+    <id>.js             one file per project
+
+css/
+  site.css              every look. Colours, fonts and sizes are at the top
+  demos/hotcold.css     the playable demo's looks
+
+js/
+  core.js               SITE, which every other file adds to, and small helpers (links, small picture names, text colour on a colour)
+  motion.js             what moves on the front page: clips and stepping pictures
+  detail.js             a project's write-up: the panel, its address, the arrow keys, fetching ahead
+  page.js               the front page: name, links, filter, projects, commits, footer
+  demos/hotcold.js      the playable pocket game in Terminal Treasure Hunter's write-up
+
+assets/<id>/            a project's pictures and videos
+assets/<id>/small/      their small copies, made by small.js
+assets/hand/Hand-Fishing.dmg   the Hand Fishing download. Do not move or rename: the link points at it
 ```
-
-### How the scripts fit together
-
-The browser runs the scripts in the order `index.html` lists them:
-
-1. `js/core.js` creates one object called `SITE`. Everything shared hangs on it, so no file can accidentally clash with another.
-2. The `content/` files fill it in: `SITE.me`, `SITE.settings`, `SITE.statuses`, `SITE.board`.
-3. `js/load-projects.js` reads `SITE.board.order` and loads one project file per name. Each project file calls `SITE.project({...})`.
-4. `js/flights.js` gives each project its flight number, gate and seat, and makes `SITE.flights` and `SITE.held`.
-5. Every file after that draws one part of the page from that data.
-
-Each of those files is wrapped in `(() => { ... })();`. That keeps everything inside it private, so a name used in one file never collides with the same name in another. Leave the first and last line of each file as they are.
-
-To add a file, add a line to `index.html`. To take a part of the page away, remove its lines. Nothing else lists the files.
 
 ---
 
 ## 8. When something goes wrong
 
-**First, always:** run `node check.js`. It finds most mistakes and names the file.
+**The page is blank, or projects are missing.** Run `node check.js`. A typing mistake in one content file (a missing comma or quote) stops that file from loading; the check names the file and the line.
 
-**The page is blank, or half of it is missing.** There is a mistake in a JavaScript file. In Chrome, press Command-Option-J. The red line names the file and the line number. It is nearly always a missing comma, a missing quote, or an apostrophe inside quotes that needs a backslash.
+**A picture does not show on the front page.** Run `node small.js`, then `node check.js`.
 
-**A project is missing from the page.** Its name is not in `order` in `content/board.js`, or the name there does not match the file name and the `id` inside the file. All three must be the same word.
+**I published but the site has not changed.** Wait a minute, then hard-reload (Command-Shift-R). To see whether the build finished, open the repository on GitHub and look at the Actions tab.
 
-**I changed something and nothing happened.** Your browser is showing a saved copy. Hard-reload with Command-Shift-R. On the live site, also wait a minute after `git push`.
+**A clip does not play.** It plays only while the mouse is over the project (or by itself for the top one), never on a device set to reduce motion, and it must be an `.mp4`. Open the file's address directly (`http://localhost:8642/assets/<id>/clip.mp4`) to see whether the browser can play it at all.
 
-**A name is cut off on the board.** It is longer than the board has flaps for. Add a `short` name of 17 letters or fewer.
+**I broke something and want the last published version back.** To throw away every change since the last commit:
 
-**A letter on the board shows as a blank.** The board only has capitals, digits, space and `/ : - . & !`. Reword the name.
+```bash
+git checkout -- .
+```
 
-**A video does not play, or shows only in Safari.** It is HEVC, not H.264. Convert it (see [Add a video](#add-a-video)).
+---
 
-**A picture does not show.** The file name in the project's file does not match the real file exactly. Capital letters count: `Cover.jpg` is not `cover.jpg`. It may work on your Mac and still fail on the live site for this reason.
+## 9. The old Departures site
 
-**The colours look wrong on my phone's browser bar or the tab icon.** You changed `--sign` but not the two places in `index.html`. See [Change the colours](#change-the-colours).
+The site used to be an airport departures board. That version is kept in the repository's history under the tag `departures`. To look at it without changing anything:
 
-**`git push` is refused.** A newer version is already on GitHub, pushed from another computer. Run `git pull`, then `git push` again.
+```bash
+git worktree add ../portfolio-departures departures
+```
 
-**I broke it and cannot find how.** `git checkout .` puts every changed file back to how it was at the last commit.
+That makes a folder beside this one holding the old site; preview it the same way as this one.

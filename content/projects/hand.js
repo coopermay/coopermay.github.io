@@ -3,8 +3,7 @@ SITE.project({
   id: 'hand',
   name: 'Hand Fishing',
   date: '2026-12-27',
-  status: 'IN SERVICE',
-  alt: 'ON MY MAC',
+  status: 'In use',
   kind: 'Mac game',
   accent: '#d9539b',
   tagline: 'Wind up, throw and reel. No rod, no controller, just your hands.',
@@ -32,5 +31,6 @@ SITE.project({
       ['assets/hand/map.jpg', 'The map, unrolled by hand: the Lake with 8 of 8 fish, the Beach with 8 of 8 and the Jungle with 7 of 8'],
     ],
   },
+  clip: 'assets/hand/clip.mp4',
   log: { first: '2026-12-27', last: '2027-01-01', commits: 127 },
 });

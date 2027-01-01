@@ -2,10 +2,8 @@
 SITE.project({
   id: 'tth',
   name: 'Terminal Treasure Hunter',
-  short: 'Treasure Hunter',
   date: '2025-07-24',
-  status: 'LANDED',
-  alt: 'CI PASSING',
+  status: 'Finished',
   kind: 'Terminal game',
   accent: '#d4a106',
   tagline: 'Hot. Cold. Boom.',
@@ -24,6 +22,6 @@ SITE.project({
     kind: 'square',
     shots: [['assets/tth/demo.gif', 'Animated 3D replay of a game: a path winding past red bombs toward a gold star']],
   },
-  demo: 'hotcold', // a playable pocket version under the gate (js/demos/hotcold.js)
+  demo: 'hotcold', // a playable pocket version in the write-up (js/demos/hotcold.js)
   log: { first: '2025-07-24', last: '2026-09-30', commits: 16 },
 });

@@ -2,10 +2,8 @@
 SITE.project({
   id: 'ctc',
   name: 'Crash Test Critters',
-  short: 'Crash Critters',
   date: '2026-12-21', // the day it shipped (or first worked)
-  status: 'LIVE',
-  alt: 'ON ROBLOX', // the board flips to this now and then
+  status: 'Live',
   kind: 'Roblox game',
   accent: '#ff8a00',
   tagline: 'Launch a hamster into a city. Smash as much of it as you can.',

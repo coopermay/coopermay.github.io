@@ -3,8 +3,7 @@ SITE.project({
   id: 'edge',
   name: 'Edge Case',
   date: '2026-12-24',
-  status: 'LIVE',
-  alt: 'DAILY',
+  status: 'Live',
   kind: 'Daily games',
   accent: '#ee5a3a',
   tagline: 'Everyone says bubble sort. Nobody says sleep sort.',
@@ -31,5 +30,6 @@ SITE.project({
       ['assets/edge/p-gates.jpg', 'Gates: a small circuit with inputs a, b and c and four boxes marked with a question mark, eight test rows under it and a Run the tests button'],
     ],
   },
+  clip: 'assets/edge/clip.mp4',
   log: { first: '2026-12-23', last: '2027-01-01', commits: 8 }, // put in git on 31 Dec 2026, so the count starts there
 });

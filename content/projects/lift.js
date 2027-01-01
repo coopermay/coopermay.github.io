@@ -3,8 +3,7 @@ SITE.project({
   id: 'lift',
   name: 'Lift Tracker',
   date: '2026-09-30',
-  status: 'IN SERVICE',
-  alt: 'USED DAILY',
+  status: 'In use',
   kind: 'Web app',
   accent: '#2f7bf6',
   tagline: 'The most reps you have done at each weight, so you know what to beat.',
@@ -30,5 +29,6 @@ SITE.project({
       ['assets/lift/p-map.jpg', 'Insights screen: front and back body figures shaded by sets in the last seven days, with a table per muscle group'],
     ],
   },
+  clip: 'assets/lift/clip.mp4',
   log: { first: '2026-09-30', last: '2026-12-31', commits: 64 },
 });

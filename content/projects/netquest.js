@@ -3,8 +3,7 @@ SITE.project({
   id: 'netquest',
   name: 'NetQuest',
   date: '2026-12-23',
-  status: 'LIVE',
-  alt: 'PLAY NOW',
+  status: 'Live',
   kind: 'Browser game',
   accent: '#12b76a',
   tagline: 'A computer networks course you can walk around in.',
@@ -31,5 +30,6 @@ SITE.project({
       ['assets/netquest/codex.jpg', 'The codex: travel buttons for the three worlds, a list of all sixteen zones, and twelve data shards still hidden'],
     ],
   },
+  clip: 'assets/netquest/clip.mp4',
   log: { first: '2026-12-22', last: '2026-12-23', commits: 3 },
 });

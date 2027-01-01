@@ -2,10 +2,8 @@
 SITE.project({
   id: 'vector',
   name: 'Vector Flight Tracker',
-  short: 'Flight Tracker',
   date: '2026-12-12',
-  status: 'IN SERVICE',
-  alt: 'TRACKING',
+  status: 'In use',
   kind: 'Web app',
   accent: '#00a8a8',
   tagline: 'Type a flight number. Ride along in 3D.',
@@ -36,5 +34,6 @@ SITE.project({
       ['assets/vector/find-route.jpg', 'Flight finder: London to New York lists four flights in the air with their landing times, soonest first'],
     ],
   },
+  clip: 'assets/vector/clip.mp4',
   log: { first: '2026-12-12', last: '2026-12-31', commits: 21 },
 });
