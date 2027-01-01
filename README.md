@@ -145,7 +145,7 @@ Open `content/me.js`.
 | `name` | Top bar, the big sign, the copyright line |
 | `airport` | Three capital letters. Top left, and "From" on every boarding pass |
 | `line` | The sentence on the right of the big Departures sign |
-| `about` | The paragraph in the footer |
+| `about` | A paragraph in the footer. Optional: leave it as `''` for none |
 | `links` | The big links in the footer |
 
 To add a footer link, add a line to `links`:

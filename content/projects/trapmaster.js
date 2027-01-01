@@ -18,7 +18,7 @@ SITE.project({
   ],
   stack: ['Luau', 'Rojo', 'Wally', 'Roblox Studio MCP', 'Jest-Lua'],
   facts: [['First public', '14 Dec 2026'], ['Round', '~2 minutes'], ['Commits', '81']],
-  links: [],
+  links: [{ label: 'Play on Roblox', href: 'https://www.roblox.com/games/77634838861649/Trapmaster' }],
   media: {
     kind: 'wide',
     shots: [

@@ -20,7 +20,7 @@ SITE.project({
   ],
   stack: ['Luau', 'Rojo', 'Wally', 'Roblox Studio MCP', 'Jest-Lua', 'Selene', 'StyLua'],
   facts: [['Public since', '21 Dec 2026'], ['Server size', '6 players'], ['Commits', '86']],
-  links: [], // add { label: 'Play on Roblox', href: '...' } here
+  links: [{ label: 'Play on Roblox', href: 'https://www.roblox.com/games/95514073926129/Crash-Test-Critters' }],
   media: {
     kind: 'wide',
     shots: [

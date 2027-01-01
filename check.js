@@ -48,7 +48,7 @@ if (SITE && SITE.flights) {
 
   // --- content/me.js
   const me = SITE.me || {};
-  for (const k of ['name', 'airport', 'line', 'about']) if (!me[k]) errors.push(`content/me.js: ${k} is missing`);
+  for (const k of ['name', 'airport', 'line']) if (!me[k]) errors.push(`content/me.js: ${k} is missing`);
   if (me.airport && !/^[A-Z]{3}$/.test(me.airport)) errors.push('content/me.js: airport should be three capital letters');
   (me.links || []).forEach((l) => link('content/me.js', l));
 
