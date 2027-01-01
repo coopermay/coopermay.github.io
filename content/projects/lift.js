@@ -25,7 +25,7 @@ SITE.project({
   media: {
     kind: 'phones',
     shots: [
-      ['assets/lift/scan.mp4', 'Screen recording: from the home screen, Scan a machine opens the camera on a cable machine, and the app lists the lifts done on it with a goal for each', 'assets/lift/scan-poster.jpg'],
+      ['assets/lift/scan-crop.mp4', 'Screen recording: from the home screen, Scan a machine opens the camera on a cable machine, and the app lists the lifts done on it with a goal for each', 'assets/lift/scan-crop-poster.jpg'],
       ['assets/lift/p-today.jpg', 'Today screen: leg extension with a best of 235 lbs for 10 and a goal of 240 lbs for 10, and a Log set button'],
       ['assets/lift/p-map.jpg', 'Insights screen: front and back body figures shaded by sets in the last seven days, with a table per muscle group'],
     ],
