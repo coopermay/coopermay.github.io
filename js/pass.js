@@ -25,7 +25,7 @@
               <ul class="points">${p.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
               <dl class="facts">${p.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
               <ul class="chips" aria-label="Built with">${p.stack.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-              ${p.links.length ? `<p class="pass-links">${p.links.map((l, n) => `<a class="btn${n ? ' btn-ghost' : ''}" href="${esc(l.href)}"${ext(l.href)}>${esc(l.label)}<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg></a>`).join('')}</p>` : ''}
+              ${p.links.length ? `<p class="pass-links">${p.links.map((l, n) => `<a class="btn${n ? ' btn-ghost' : ''}" href="${esc(l.href)}"${ext(l.href)}>${l.icon ? `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${esc(l.icon)}"/></svg>` : ''}${esc(l.label)}${l.icon ? '' : '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg>'}</a>`).join('')}</p>` : ''}
             </div>
             <div class="pass-stub" aria-hidden="true">
               <div><small>From</small><b>${esc(SITE.me.airport)}</b></div>

@@ -177,7 +177,7 @@ Open the file and change the words. Every field:
 | `points` | Bullet points | `[]` for none |
 | `stack` | The small rounded labels (what it is built with) | `[]` for none |
 | `facts` | The row of label and value pairs | Three fit on a row |
-| `links` | Buttons. The first is the solid one | `[]` for none. Must start with `https://` |
+| `links` | Buttons. The first is the solid one. `icon: 'apple'` puts the Apple logo in front instead of the arrow behind | `[]` for none. Must start with `https://` |
 | `media` | The pictures (see [Change a project's pictures](#change-a-projects-pictures)) | |
 | `demo` | A playable demo under the gate | Only `'hotcold'` exists |
 | `log` | First commit date, latest commit date, number of commits | Feeds the flight log. `commits: 0` shows a dash |

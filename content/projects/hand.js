@@ -12,7 +12,7 @@ SITE.project({
     'A fishing game for the Mac that you play with your bare hands in front of the webcam. You wind up and throw to cast, jerk your hand up to set the hook, and circle your hand to reel. When the fish is in, you hold it up in your own two hands. It is one native app with no server, no network and no game engine.',
   points: [
     'Three places to fish (a lake, a beach and a jungle river), each with its own eight fish. One you have not caught yet is only a shadow',
-    'Hands are found on the Mac itself by MediaPipe models running in ONNX Runtime. It keeps hand positions and never keeps pictures',
+    'Hands are found on the Mac itself by MediaPipe models running in ONNX Runtime, on Intel and Apple silicon with macOS 14 or later. Your video never leaves your Mac',
     'A full day passes in 20 minutes, with weather, and the fishing changes a little with both',
     'Every sound is computed sample by sample, from the splash to the birds. There are no audio files',
     'Herons, turtles, monkeys, otters and a caiman move on bones, and keep out of your water',
@@ -20,7 +20,7 @@ SITE.project({
   ],
   stack: ['Swift', 'SceneKit', 'SwiftUI', 'AVFoundation', 'ONNX Runtime', 'MediaPipe models'],
   facts: [['Places', '3'], ['Fish', '24'], ['Controller', 'your hands']],
-  links: [], // the repo is private and there is no download yet
+  links: [{ label: 'Download for Mac', icon: 'apple', href: 'https://may.lc/assets/hand/Hand-Fishing.dmg' }], // the repo is private, so no Source link
   media: {
     kind: 'wide',
     shots: [
