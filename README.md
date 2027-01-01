@@ -257,7 +257,7 @@ css/
   demos/hotcold.css     the playable demo's looks
 
 js/
-  core.js               SITE, which every other file adds to, and small helpers (links, small picture names, text colour on a colour)
+  start.js              SITE, which every other file adds to, and small helpers (links, small picture names, text colour on a colour)
   motion.js             what moves on the front page: clips and stepping pictures
   detail.js             a project's write-up: the panel, its address, the arrow keys, fetching ahead
   page.js               the front page: name, links, filter, projects, commits, footer
