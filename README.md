@@ -220,10 +220,18 @@ The rest of the file is in the order of the page, each part under a heading comm
 
 The design has a few rules that keep it from looking generic. If you change it, keep them or break them on purpose:
 
-- The page has no colour of its own. Colour belongs to projects.
+- The page has no colour of its own. Colour belongs to projects (and to Josie).
 - No gradients, glows, shadows or blur. One corner size.
 - Things are grouped with space and thin rules, not boxes.
 - One solid button per project; everything else is outlined or an underlined link.
+
+### Josie
+
+The pixel dog at the bottom-left of the page is `js/josie.js`, and nothing else on the site knows about her. She sits with a tennis ball; click her to pet her, or drag the ball away and she chases it, jumps for it, fetches it when you throw it, and carries it back. Her name shows above her when you point at her.
+
+She is not a picture file: the script draws her pixel by pixel, and adds her own styles and the room she needs under the footer. The numbers at the top of the file are the ones worth changing: `PX` is her size, `JUMP` how high she jumps, and the `vmax` line in `step` how fast she runs. Her colours are the line that starts `const C =`.
+
+**To take her off the site,** delete the `js/josie.js` line near the bottom of `index.html`. Nothing else needs to change.
 
 ---
 
@@ -233,7 +241,7 @@ The design has a few rules that keep it from looking generic. If you change it, 
 - **Everything is named in `index.html`.** The browser sees every file it needs in one look and fetches them together. No file loads another file.
 - **A write-up costs nothing to open.** Its words are already in memory, so the panel opens in the same instant as the click. Pointing at a project fetches its first full-size picture, so that is ready too.
 - **Videos wait.** A clip is not fetched until it is about to play, and the top one starts only after the page has finished loading.
-- **One small font, no libraries, no trackers.** The font is a single 40 KB file kept on this site and fetched alongside the style. The page, its style, its scripts and all the words are about 60 KB together, before compression.
+- **One small font, no libraries, no trackers.** The font is a single 40 KB file kept on this site and fetched alongside the style. The page, its style, its scripts and all the words are about 90 KB together, before compression. Josie is 27 KB of that; her script is the last thing on the page, and she only moves while she is on screen.
 
 To keep it that way: run `node small.js` after adding pictures, keep clips short, and do not add a second font or a library without a reason worth a slower page.
 
@@ -263,6 +271,7 @@ js/
   motion.js             what moves on the front page: clips and stepping pictures
   detail.js             a project's write-up: the panel, its address, the arrow keys, fetching ahead
   page.js               the front page: name, links, filter, projects, commits, footer
+  josie.js              Josie, the dog in the bottom-left corner. Everything about her is in this one file
   demos/hotcold.js      the playable pocket game in Terminal Treasure Hunter's write-up
 
 assets/<id>/            a project's pictures and videos
