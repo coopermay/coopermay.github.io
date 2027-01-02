@@ -5,8 +5,8 @@
 .demo-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 18px; background: #0b0c0e; }
 .demo-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; max-width: 440px; }
 .demo-grid button { aspect-ratio: 1; padding: 0; border: 0; border-radius: 4px; background: #1d2025; color: #0b0c0e; font: 700 clamp(11px, 1.5vw, 17px)/1 var(--mono); transition: background .15s, transform .1s; }
-.demo-grid button:not(:disabled):hover { background: #343841; transform: scale(1.08); }
-.demo-grid button:disabled { cursor: default; }
+.demo-grid button:not([aria-disabled]):hover { background: #343841; transform: scale(1.08); }
+.demo-grid button[aria-disabled] { cursor: default; }
 .demo-grid .l0 { background: #2446c8; } .demo-grid .l1 { background: #2f78dc; } .demo-grid .l2 { background: #3aa9c4; }
 .demo-grid .l3 { background: #a3a05c; } .demo-grid .l4 { background: #e3a52a; } .demo-grid .l5 { background: #ef6a28; } .demo-grid .l6 { background: #e3261c; }
 .demo-grid .bomb { background: #2a1416; color: #ff5d52; }

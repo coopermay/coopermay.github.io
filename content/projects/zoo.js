@@ -29,5 +29,4 @@ SITE.project({
       ['assets/zoo/shop.jpg', 'The staff shop: Big Feed Bag, Running Shoes, Mega Flashlight and Pay Raise upgrades, and a sticker book tab'],
     ],
   },
-  log: { first: '2026-12-23', last: '2026-12-25', commits: 20 },
 });

@@ -3,7 +3,7 @@ SITE.project({
   id: 'hand',
   name: 'Hand Fishing',
   date: '2026-12-27',
-  status: 'In use',
+  status: 'Free download',
   kind: 'Mac game',
   accent: '#d9539b',
   tagline: 'Wind up, throw and reel. No rod, no controller, just your hands.',
@@ -32,5 +32,4 @@ SITE.project({
     ],
   },
   clip: 'assets/hand/clip.mp4',
-  log: { first: '2026-12-27', last: '2027-01-01', commits: 127 },
 });

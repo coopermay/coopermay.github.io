@@ -6,7 +6,7 @@ SITE.project({
   status: 'Live',
   kind: 'Daily games',
   accent: '#ee5a3a',
-  tagline: 'Everyone says bubble sort. Nobody says sleep sort.',
+  tagline: 'Four quick daily puzzles for programmers.',
   body:
     'Four daily games for programmers at playedgecase.com, one round a day each. The first, Edge Case, asks seven "Name a ___" questions with 30 seconds each. Any right answer scores, and the less obvious it is, the more it is worth: bubble sort gets 10 points, sleep sort gets 100. Today\'s first question can be answered right on the home page.',
   points: [
@@ -31,5 +31,4 @@ SITE.project({
     ],
   },
   clip: 'assets/edge/clip.mp4',
-  log: { first: '2026-12-23', last: '2027-01-01', commits: 8 }, // put in git on 31 Dec 2026, so the count starts there
 });

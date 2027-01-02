@@ -6,7 +6,7 @@ SITE.project({
   status: 'Finished',
   kind: 'Terminal game',
   accent: '#d4a106',
-  tagline: 'Hot. Cold. Boom.',
+  tagline: 'A 3D treasure hunt with hidden bombs and only a thermometer to guide you.',
   body:
     'A 3D treasure hunt played in a terminal. You move through a 59 by 59 by 59 grid with only a thermometer that runs from "absolutely freezing" to "SCORCHING", there are bombs you cannot see, and when it ends a Python script replays your path as an animated 3D plot.',
   points: [
@@ -23,5 +23,4 @@ SITE.project({
     shots: [['assets/tth/demo.gif', 'Animated 3D replay of a game: a path winding past red bombs toward a gold star']],
   },
   demo: 'hotcold', // a playable pocket version in the write-up (js/demos/hotcold.js)
-  log: { first: '2025-07-24', last: '2026-09-30', commits: 16 },
 });

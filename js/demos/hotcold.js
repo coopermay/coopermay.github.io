@@ -19,7 +19,7 @@ SITE.demos.hotcold = (el) => {
   let treasure, bombs, digs, over;
   function reset() {
     treasure = -1; digs = 0; over = false;
-    cells.forEach((c) => { c.className = ''; c.textContent = ''; c.disabled = false; });
+    cells.forEach((c) => { c.className = ''; c.textContent = ''; c.removeAttribute('aria-disabled'); });
     bar.style.width = '0';
     out.textContent = '> pick any square to start digging';
   }
@@ -32,15 +32,15 @@ SITE.demos.hotcold = (el) => {
     over = true;
     out.textContent = text;
     cells.forEach((c, i) => {
-      c.disabled = true;
+      c.setAttribute('aria-disabled', true);
       if (i === treasure) { c.textContent = '★'; c.classList.add('win'); } else if (bombs.has(i)) { c.textContent = '✹'; c.classList.add('bomb'); }
     });
   }
   function dig(i) {
-    if (over || cells[i].disabled) return;
+    if (over || cells[i].hasAttribute('aria-disabled')) return;
     if (treasure < 0) deal(i);
     digs++;
-    cells[i].disabled = true;
+    cells[i].setAttribute('aria-disabled', true); // not  disabled , which would throw the keyboard out of the grid
     if (i === treasure) { bar.style.width = '100%'; return end(`> TREASURE. ${digs} digs. Fewer is better.`); }
     if (bombs.has(i)) { cells[i].classList.add('hit'); return end(`> BOOM. Dig ${digs} was a bomb.`); }
     const level = Math.max(0, 6 - Math.floor(dist(i, treasure) / 1.7));

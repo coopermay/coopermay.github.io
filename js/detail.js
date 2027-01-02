@@ -19,7 +19,7 @@ SITE.detail = (() => {
         <p class="d-tag">${esc(p.tagline)}</p>
         ${p.links.length ? `<p class="d-links">${p.links.map((l, n) => link(l, n ? 'btn ghost' : 'btn')).join('')}</p>` : ''}
       </header>
-      <div class="d-shots${p.tall ? ' tall' : ''}">${[...p.media.shots, ...(p.media.phones || [])].map(shot).join('')}</div>
+      <div class="d-shots${p.tall ? ' tall' : ''}" tabindex="0" role="group" aria-label="Pictures">${[...p.media.shots, ...(p.media.phones || [])].map(shot).join('')}</div>
       <div class="d-text">
         <p class="d-body">${esc(p.body)}</p>
         ${p.points.length ? `<ul class="d-points">${p.points.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
@@ -59,7 +59,8 @@ SITE.detail = (() => {
     dlg.querySelector('.d-close').focus({ preventScroll: true }); // the old contents are gone, so put the keyboard back inside
     if (p.demo) demo(p.demo);
   }
-  const go = (id, replace) => { history[replace ? 'replaceState' : 'pushState'](null, '', '#' + id); show(); };
+  // a project opened from the page is marked in the history, so closing it can step back instead of leaving a Back press that does nothing
+  const go = (id, replace) => { history[replace ? 'replaceState' : 'pushState'](replace ? history.state : 'opened', '', '#' + id); show(); };
 
   function start() {
     // a click on any link to a project opens it straight away, without waiting for the browser to follow the link
@@ -77,11 +78,16 @@ SITE.detail = (() => {
       warm.add(card.dataset.id);
       new Image().src = still(ps.find((p) => p.id === card.dataset.id).media.shots[0]);
     });
-    dlg.addEventListener('close', () => { shown = ''; if (current()) history.replaceState(null, '', location.pathname + location.search); });
+    dlg.addEventListener('close', () => {
+      shown = '';
+      dlg.querySelectorAll('video').forEach((v) => v.pause()); // a closed panel would go on playing, sound and all
+      if (!current()) return; // closed by Back: the address is already right
+      if (history.state === 'opened') history.back(); else history.replaceState(null, '', location.pathname + location.search);
+    });
     dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('.d-close')) dlg.close(); });
     document.addEventListener('keydown', (e) => {
       if (!dlg.open || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.metaKey || e.altKey || e.ctrlKey) return;
-      if (e.target.closest('video, .demo, input, textarea')) return; // leave the arrows to a video or a demo
+      if (e.target.closest('video, .d-shots, .demo, input, textarea')) return; // leave the arrows to a video, the row of pictures or a demo
       const i = ps.indexOf(current());
       go(ps[(i + (e.key === 'ArrowRight' ? 1 : ps.length - 1)) % ps.length].id, true);
       e.preventDefault();

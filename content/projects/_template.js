@@ -10,9 +10,9 @@ SITE.project({
   id: 'template',            // same as the file name. Also the page address of its write-up: may.lc/#template
   name: 'Project Name',
   date: '2026-01-31',        // year-month-day. Only the year is shown
-  status: 'Live',            // a word or two, shown small: Live, In use, Open to play, Finished, or your own
+  status: 'Live',            // a word or two, shown small: Live, Open to play, Free download, Personal use, Unreleased, Finished, or your own
   kind: 'Browser game',      // a few words, shown small. If it contains the word "game" the project counts as a game in the filter
-  accent: '#12b76a',         // this project's own colour: behind its pictures, on its buttons, and its bar in the commits list
+  accent: '#12b76a',         // this project's own colour: behind its pictures and on its buttons
   tagline: 'One short line under the title.',
   body:
     'A paragraph or two saying what it is and why it exists. This is the main text of the write-up.',
@@ -41,5 +41,4 @@ SITE.project({
   },
   // clip: 'assets/template/clip.mp4', // a short silent video the front page plays in place of the first picture while the project is pointed at
   // demo: 'hotcold',        // puts a playable demo at the end of the write-up. The name is a file in js/demos/ and one in css/demos/
-  log: { first: '2026-01-01', last: '2026-01-31', commits: 40 }, // the commit count is the project's bar in the commits list. commits: 0 leaves it out
 });

@@ -27,5 +27,4 @@ SITE.project({
       ['assets/trapmaster/spikes.jpg', 'Store thumbnail of the spike traps'],
     ],
   },
-  log: { first: '2026-12-14', last: '2026-12-22', commits: 81 },
 });

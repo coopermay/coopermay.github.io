@@ -1,17 +1,20 @@
 // What moves on the front page. page.js calls SITE.motion() each time it draws the projects.
 //   - a project with a video in its tile: the big project's plays by itself, the others while pointed at
+//     (or, on a touch screen, while in the middle of the screen)
 //   - a project without one: its pictures step through while pointed at (a gif plays while pointed at)
 // Nothing moves if the visitor asked for less motion or to save data.
 SITE.motion = () => {
   const { small, still, calm } = SITE.util;
   if (calm) return;
+  const touch = matchMedia('(hover: none)').matches;
   document.querySelectorAll('.proj').forEach((card) => {
     const v = card.querySelector('video'), p = SITE.projects.find((x) => x.id === card.dataset.id);
     const play = () => v.play().catch(() => {}); // a browser may refuse to play: then the still picture simply stays
 
-    if (v && card.matches('.lead')) {
+    if (v && (touch || card.matches('.lead'))) {
       // wait until the page has finished loading, so the video never slows the first pictures; stop when scrolled away
-      const watch = () => new IntersectionObserver(([e]) => (e.isIntersecting ? play() : v.pause())).observe(v);
+      const area = card.matches('.lead') ? '0px' : '-45% 0px'; // the whole screen, or only a band across its middle
+      const watch = () => new IntersectionObserver((es) => (es[es.length - 1].isIntersecting ? play() : v.pause()), { rootMargin: area }).observe(v);
       if (document.readyState === 'complete') watch(); else addEventListener('load', watch, { once: true });
       return;
     }

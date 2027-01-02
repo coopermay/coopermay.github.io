@@ -5,12 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cooper May</title>
 <meta name="description" content="Projects by Cooper May, a computer science student at Auburn: games and apps, each with pictures, a write-up and a link to play, try or download it.">
+<!-- what a shared link shows in a message: a title, a line and a picture (1200 by 630). If you change the picture, give it a new name -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://may.lc/">
+<meta property="og:title" content="Cooper May">
+<meta property="og:description" content="Games and apps by a computer science student at Auburn.">
+<meta property="og:image" content="https://may.lc/assets/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cooper May, with pictures of three projects: Lift Tracker, Couch Trolls and Goalfish">
+<meta name="twitter:card" content="summary_large_image">
 <!-- the page colour appears twice below (theme-color, and fill= in the icon, written %23 instead of #). Keep them the same as --bg in css/site.css -->
 <meta name="theme-color" content="#131312">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23131312'/><text x='16' y='22' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='15' fill='%23ecebe6'>CM</text></svg>">
 <!-- the font is fetched at once, alongside the style, so text spends as little time as possible in the stand-in font -->
 <link rel="preload" href="assets/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=2">
 </head>
 <body>
 <a class="skip" href="#work">Skip to the projects</a>
@@ -24,9 +34,9 @@
 
   <main>
     <div class="sec" id="work"><h2>Projects</h2><div class="filters" id="filters" role="group" aria-label="Show"></div></div>
+    <noscript><p>This page builds itself from a list of projects with JavaScript. Please turn it on to see them.</p></noscript>
     <div id="lead"></div>
     <div class="grid" id="grid"></div>
-    <section class="work"><div class="sec"><h2>Commits per project</h2></div><ul class="nums" id="nums"></ul></section>
   </main>
 
   <footer><p class="reach" id="reach2"></p><small id="foot"></small></footer>
@@ -40,9 +50,8 @@
   <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
 </svg>
 
-<noscript><p style="padding:2rem;font:18px sans-serif">This page builds itself from a list of projects with JavaScript. Please turn it on to see them.</p></noscript>
-
-<!-- Scripts run top to bottom. Every file is named here, so the browser fetches them all at once. -->
+<!-- Scripts run top to bottom. Every file is named here, so the browser fetches them all at once.
+     Browsers keep an old file for ten minutes. After changing a file that has  ?v=2  on it, make the number one higher, and everyone gets the new one at once. -->
 <script src="js/start.js"></script>
 <script src="content/me.js"></script>
 
@@ -61,9 +70,9 @@
 <script src="content/projects/trapmaster.js"></script>
 <script src="content/projects/zoo.js"></script>
 
-<script src="js/motion.js"></script>
-<script src="js/detail.js"></script>
-<script src="js/page.js"></script>
+<script src="js/motion.js?v=2"></script>
+<script src="js/detail.js?v=2"></script>
+<script src="js/page.js?v=2"></script>
 <script src="js/josie.js"></script>
 </body>
 </html>

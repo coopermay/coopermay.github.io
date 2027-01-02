@@ -31,5 +31,4 @@ SITE.project({
     ],
   },
   clip: 'assets/netquest/clip.mp4',
-  log: { first: '2026-12-22', last: '2026-12-23', commits: 3 },
 });

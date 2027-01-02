@@ -3,7 +3,7 @@ SITE.project({
   id: 'touchbar',
   name: 'Touch Bar Art',
   date: '2026-12-24',
-  status: 'In use',
+  status: 'Unreleased',
   kind: 'Mac app',
   accent: '#1e3a8a',
   tagline: 'A tiny living landscape on the MacBook Touch Bar. Touch anything.',
@@ -30,5 +30,4 @@ SITE.project({
       ['assets/touchbar/shapes.jpg', 'The eight shape patterns: triangles, beads on strings, cubes, curls, polygons, twisted ribbons, hexagons and chevrons, all in rainbow colours'],
     ],
   },
-  log: { first: '2026-12-24', last: '2026-12-31', commits: 1 }, // put in git whole on 31 Dec 2026, so the count starts there
 });

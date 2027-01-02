@@ -32,5 +32,4 @@ SITE.project({
       ['assets/ctc/tower.jpg', 'Store thumbnail of the Mega Tower'],
     ],
   },
-  log: { first: '2026-12-15', last: '2026-12-24', commits: 86 },
 });

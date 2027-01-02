@@ -47,7 +47,6 @@ What a visitor sees, top to bottom:
 
 - Your name, one line about you, and your links.
 - **Projects.** The first project is big, the next two are medium, the rest are small. `All / Games / Apps` filters them.
-- **Commits per project**, one bar each.
 - Your links again, and the small print.
 
 Clicking a project opens its **write-up** in a panel from the right. The address becomes `may.lc/#lift`, so you can send someone straight to a project. Esc or a click outside closes it; the left and right arrow keys step to the previous and next project.
@@ -106,7 +105,7 @@ Open `content/me.js`.
 | `line` | The sentence under your name. Use `''` for none |
 | `links` | Under the line, and again in the footer. A `mailto:` link is shown as the address itself |
 
-The browser tab's title and the description search engines show are in `index.html`, near the top (`<title>` and `<meta name="description">`).
+The browser tab's title and the description search engines show are in `index.html`, near the top (`<title>` and `<meta name="description">`). Just below them is what a link to the site shows when you send it to someone: a title, a line, and the picture `assets/preview.jpg` (1200 by 630). If you change that picture, give it a new name.
 
 ### Change a project's words
 
@@ -115,14 +114,13 @@ Open its file in `content/projects/`. Every field is explained in `content/proje
 | Field | What it is |
 |---|---|
 | `name`, `tagline`, `body` | The title, the one line under it, and the main paragraph |
-| `status` | A word or two shown small: `Live`, `In use`, `Open to play`, `Finished`, or your own |
+| `status` | A word or two shown small: `Live`, `Open to play`, `Free download`, `Personal use`, `Unreleased`, `Finished`, or your own |
 | `kind` | A few words shown small, like `Browser game`. If it contains the word "game", the project is under **Games** in the filter; otherwise under **Apps** |
 | `accent` | The project's colour, like `#12b76a` |
 | `points` | The bullet points in the write-up |
 | `facts` | Pairs like `['Levels', '12']`, shown in a row |
 | `stack` | What it is built with |
-| `links` | Its buttons. The first is the solid one. Each `href` must start with `https://` or `mailto:`. Add `icon: 'apple'` for the Apple logo |
-| `log` | `commits` is the number in the commits list; `commits: 0` leaves the project out of that list |
+| `links` | Its buttons. The first is the solid one (for the big project at the top, Details is the solid one if the first is called Source). Each `href` must start with `https://` or `mailto:`. Add `icon: 'apple'` for the Apple logo |
 
 ### Reorder the projects
 
@@ -185,13 +183,13 @@ Keep it under about 20 MB. GitHub refuses any file over 100 MB.
 clip: 'assets/netquest/clip.mp4',
 ```
 
-A clip is a short, silent video. On the front page it plays in place of the project's first picture (or, if one of the pictures the tile shows is a video, in that video's place): by itself for the big project at the top, and while the mouse is over any other project. Make it:
+A clip is a short, silent video. On the front page it plays in place of the project's first picture (or, if one of the pictures the tile shows is a video, in that video's place): by itself for the big project at the top, and while the mouse is over any other project. Phones have no mouse, so there a clip plays while it is in the middle of the screen. Make it:
 
 - **the same shape as the picture it takes the place of**, so nothing jumps when it starts
-- **short and small**: 8 to 12 seconds, about 960 px wide, under 2 MB (`check.js` notes anything over 3 MB)
+- **short and small**: 8 to 12 seconds, about 720 px wide, under 1 MB, because phones fetch it too (`check.js` notes anything over 3 MB)
 - an `.mp4` (H.264), which every browser plays
 
-A project without a clip steps through its pictures while the mouse is over it. Nothing plays by itself for a visitor whose device is set to reduce motion or save data, and phones have no mouse, so there only the top project's clip plays.
+A project without a clip steps through its pictures while the mouse is over it. Nothing plays by itself for a visitor whose device is set to reduce motion or save data.
 
 ### A playable demo
 
@@ -216,7 +214,7 @@ Every look is in `css/site.css`. The top of it is the part you will want:
 
 **To change the font:** put the new `.woff2` file in `assets/fonts/`, then name it in three places: the `@font-face` line at the very top of `css/site.css`, `--sans` just below it, and the `preload` line near the top of `index.html`. To go back to no font file at all, delete the `@font-face` and `preload` lines and take the first name out of `--sans`.
 
-The rest of the file is in the order of the page, each part under a heading comment: the basics, the top, section headings, tiles, buttons, commits, footer, the write-up, narrower screens.
+The rest of the file is in the order of the page, each part under a heading comment: the basics, the top, section headings, tiles, buttons, footer, the write-up, narrower screens.
 
 The design has a few rules that keep it from looking generic. If you change it, keep them or break them on purpose:
 
@@ -270,7 +268,7 @@ js/
   start.js              SITE, which every other file adds to, and small helpers (links, small picture names, text colour on a colour)
   motion.js             what moves on the front page: clips and stepping pictures
   detail.js             a project's write-up: the panel, its address, the arrow keys, fetching ahead
-  page.js               the front page: name, links, filter, projects, commits, footer
+  page.js               the front page: name, links, filter, projects, footer
   josie.js              Josie, the dog in the bottom-left corner. Everything about her is in this one file
   demos/hotcold.js      the playable pocket game in Terminal Treasure Hunter's write-up
 

@@ -3,7 +3,7 @@ SITE.project({
   id: 'goalfish',
   name: 'Goalfish',
   date: '2026-12-26',
-  status: 'In use',
+  status: 'Unreleased',
   kind: 'Arcade game',
   accent: '#6d5ae6',
   tagline: 'One-on-one soccer, played by flopping a ragdoll fish at the ball.',
@@ -29,5 +29,4 @@ SITE.project({
     ],
   },
   clip: 'assets/goalfish/clip.mp4',
-  log: { first: '2026-12-26', last: '2026-12-31', commits: 1 }, // put in git whole on 31 Dec 2026, so the count starts there
 });

@@ -9,10 +9,11 @@ const errors = [], warnings = [];
 
 // --- every file index.html asks for exists, and every file in js/ and content/ is asked for
 const html = read('index.html');
-const scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
-const styles = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1]);
+const scripts = [...html.matchAll(/<script src="([^"?]+)/g)].map((m) => m[1]); // without any  ?v=2
+const styles = [...html.matchAll(/<link rel="stylesheet" href="([^"?]+)/g)].map((m) => m[1]);
 const preloads = [...html.matchAll(/<link rel="preload" href="([^"]+)"/g)].map((m) => m[1]);
-for (const f of [...scripts, ...styles, ...preloads]) if (!exists(f)) errors.push(`index.html asks for ${f}, which does not exist`);
+const preview = [...html.matchAll(/property="og:image" content="https:\/\/may\.lc\/([^"]+)"/g)].map((m) => m[1]);
+for (const f of [...scripts, ...styles, ...preloads, ...preview]) if (!exists(f)) errors.push(`index.html asks for ${f}, which does not exist`);
 // files the stylesheets name, such as the font
 for (const css of styles.filter(exists)) for (const m of read(css).matchAll(/url\(([^)]+)\)/g)) {
   const f = path.join(path.dirname(css), m[1].replace(/["']/g, ''));
@@ -70,8 +71,6 @@ for (const p of SITE.projects) {
   if (!Array.isArray(m.shots) || !m.shots.length) { errors.push(`${at}: media.shots needs at least one picture`); continue; }
   m.shots.forEach((shot) => check(at, shot, true));
   (m.phones || []).forEach((shot) => check(at, shot, false));
-  const log = p.log || {};
-  if (!DATE.test(log.first || '') || !DATE.test(log.last || '') || typeof log.commits !== 'number') errors.push(`${at}: log needs first and last dates like 2026-01-31 and a commits number`);
 }
 
 // one picture or video. The front page shows small copies of `shots`, so those need one each (node small.js makes them)

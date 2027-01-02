@@ -18,7 +18,7 @@
   --mute: #9d9a92;     /* secondary text */
   --r: 4px;            /* the only corner size */
   --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; /* the ones after the first show only until the font file arrives */
-  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; /* numbers in the commits list, and the playable demo */
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; /* the playable demo */
   /* the five text sizes, and no others */
   --s1: .8125rem; --s2: 1rem; --s3: 1.25rem; --s4: 1.75rem; --s5: clamp(3.2rem, 10.5vw, 8rem);
   --fast: .12s;        /* how long anything takes to respond */
@@ -34,7 +34,7 @@ h1, h2, h3, p, ul, dl, dd { margin: 0; }
 ul { padding: 0; list-style: none; }
 a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
 button { font: inherit; color: inherit; cursor: pointer; }
-:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 48px); }
 .skip { position: absolute; left: -999px; top: 8px; padding: 8px 12px; background: var(--ink); color: var(--bg); border-radius: var(--r); z-index: 5; }
 .skip:focus { left: 8px; }
@@ -45,7 +45,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hero { padding: clamp(40px, 8vw, 104px) 0 clamp(48px, 8vw, 104px); }
 .hero h1 { font-size: var(--s5); font-weight: 700; line-height: .95; letter-spacing: -.035em; margin-left: -.05em; }
 .hero p { font-size: var(--s3); line-height: 1.45; max-width: 38em; color: var(--mute); margin-top: clamp(20px, 3vw, 36px); text-wrap: pretty; }
-.hero p:empty { display: none; }
+.hero p:empty::before { content: '\a0'; } /* until the scripts fill these in, they and the big project keep their room, so nothing jumps */
+#lead:empty { min-height: 100vh; }
 .reach { display: flex; flex-wrap: wrap; gap: 8px 28px; color: var(--ink); }
 .hero .reach { margin-top: 22px; color: var(--ink); }
 
@@ -56,10 +57,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .filters button { padding: 2px 0; border: 0; background: none; color: var(--mute); border-bottom: 1px solid transparent; }
 .filters button:hover { color: var(--ink); }
 .filters button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
-.filters span { margin-left: 6px; font-variant-numeric: tabular-nums; }
+.filters span { margin-left: 2px; font-variant-numeric: tabular-nums; }
 
-/* ---------- a project's tile: its pictures on its own colour. A little of the colour at rest, all of it when pointed at. ---------- */
-.tile { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: var(--r); background: color-mix(in srgb, var(--accent) 38%, var(--tile)); transition: background var(--fast); }
+/* ---------- a project's tile: its pictures on its own colour. Most of the colour at rest, all of it when pointed at. ---------- */
+.tile { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: var(--r); background: color-mix(in srgb, var(--accent) 70%, var(--tile)); transition: background var(--fast); }
 .tile span { position: absolute; inset: 7% 6%; display: flex; justify-content: center; align-items: center; gap: 4%; } /* a box of a known size, so a tall picture cannot stretch the tile */
 .tile img, .tile video { min-width: 0; max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: var(--r); transition: transform .2s ease-out; }
 .tile.tall img, .tile.tall video { max-width: 29%; }
@@ -77,7 +78,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lead { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 56px); align-items: center; margin-bottom: clamp(40px, 6vw, 80px); }
 .lead h3 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); letter-spacing: -.03em; line-height: 1; margin: 10px 0 14px; }
 .lead .tag { font-size: var(--s3); line-height: 1.4; color: var(--ink); }
-.lead .body { color: var(--mute); margin: 14px 0 22px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.lead .body { color: var(--mute); margin: 14px 0 22px; }
 
 /* the rest: the first two are half the width each, the others a third */
 .grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(36px, 5vw, 64px) clamp(20px, 2.6vw, 32px); }
@@ -93,15 +94,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn.ghost { background: none; color: var(--ink); border-color: var(--line); }
 .btn:hover { background: var(--accent, var(--ink)); border-color: var(--accent, var(--ink)); color: var(--on, var(--bg)); }
 .d-links { display: flex; gap: 8px; flex-wrap: wrap; }
-
-/* ---------- commits: a plain list with one bar per project ---------- */
-.work { margin-top: clamp(64px, 10vw, 136px); }
-.nums li { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 3rem; gap: 20px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
-.nums li:last-child { border-bottom: 1px solid var(--line); }
-.nums a { text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.nums a:hover { text-decoration: underline; }
-.nums i { display: block; height: 6px; min-width: 3px; background: var(--accent); }
-.nums b { text-align: right; font: 400 var(--s1) var(--mono); color: var(--mute); font-variant-numeric: tabular-nums; }
 
 /* ---------- the footer ---------- */
 footer { margin-top: clamp(64px, 10vw, 136px); padding: 28px 0 64px; border-top: 1px solid var(--line); }
@@ -126,6 +118,7 @@ dialog article { padding: 0 clamp(20px, 4vw, 44px) 56px; }
 .d-shots { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; margin: 0 calc(clamp(20px, 4vw, 44px) * -1); padding: 0 clamp(20px, 4vw, 44px) 16px; }
 .d-shots > * { flex: 0 0 auto; height: min(340px, 50vw); width: auto; max-width: none; border-radius: var(--r); scroll-snap-align: center; background: var(--tile); }
 .d-shots.tall > * { height: min(480px, 110vw); }
+.d-shots:focus-visible { outline-offset: -2px; } /* inside, or the panel's edges would cut it off */
 .d-text { padding-top: 20px; max-width: 40em; }
 .d-body { font-size: var(--s3); line-height: 1.5; }
 .d-points { margin-top: 28px; }
@@ -144,4 +137,4 @@ dialog article { padding: 0 clamp(20px, 4vw, 44px) 56px; }
 
 /* ---------- narrower screens ---------- */
 @media (max-width: 900px) { .grid .proj { grid-column: span 3; } .lead { grid-template-columns: 1fr; } }
-@media (max-width: 560px) { .grid .proj, .grid .proj:nth-child(-n + 2) { grid-column: span 6; } .nums li { grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) 2.4rem; gap: 12px; } }
+@media (max-width: 560px) { .grid .proj, .grid .proj:nth-child(-n + 2) { grid-column: span 6; } }

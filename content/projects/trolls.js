@@ -38,5 +38,4 @@ SITE.project({
     ],
   },
   clip: 'assets/trolls/clip.mp4',
-  log: { first: '2026-12-23', last: '2026-12-31', commits: 25 },
 });

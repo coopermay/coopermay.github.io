@@ -3,7 +3,7 @@ SITE.project({
   id: 'vector',
   name: 'Vector Flight Tracker',
   date: '2026-12-12',
-  status: 'In use',
+  status: 'Live',
   kind: 'Web app',
   accent: '#00a8a8',
   tagline: 'Type a flight number. Ride along in 3D.',
@@ -35,5 +35,4 @@ SITE.project({
     ],
   },
   clip: 'assets/vector/orbit.mp4',
-  log: { first: '2026-12-12', last: '2026-12-31', commits: 21 },
 });
